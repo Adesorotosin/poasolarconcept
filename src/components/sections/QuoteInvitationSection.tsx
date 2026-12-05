@@ -100,7 +100,7 @@ export default function QuoteInvitationSection() {
               </Link>
 
               <Link
-                href="#services"
+                href="/services"
                 className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-transparent px-7 py-4 text-xs sm:text-sm font-medium text-white hover:border-[#D47D54] hover:bg-white/[0.05] active:scale-[0.98] transition-all group"
               >
                 <span>Explore Our Services</span>
