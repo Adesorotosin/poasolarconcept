@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --poa-ink: #120D0A;
+  --poa-copper: #C86D44;
+  --poa-cream: #F7F3EE;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--poa-ink);
+  color: #F5F3F0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+::selection { background: var(--poa-copper); color: white; }
+a { text-decoration: none; }
+button, input, textarea, select { font: inherit; }
