@@ -83,14 +83,14 @@ export default function HeroSection() {
               />
 
               {/* Tilted Hero Solar Card */}
-              <div className="relative z-10 mx-auto w-[88%] sm:w-[86%] aspect-[4/3] -rotate-[4deg] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.75)] border border-white/10 bg-[#1D1511]">
+              <div className="relative z-10 mx-auto w-[92%] sm:w-[88%] aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.65)] border border-white/10 bg-[#1D1511]">
                 <Image
                   src="/images/hero-solar.jpg"
                   alt="Residential rooftop solar panel installation at sunset"
                   fill
                   priority
-                  className="object-cover"
-                  sizes="(max-width: 768px) 90vw, 500px"
+                  className="object-cover object-center"
+                  sizes="(max-width: 768px) 92vw, 500px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/45 via-transparent to-transparent" />
               </div>
@@ -98,7 +98,7 @@ export default function HeroSection() {
               {/* Overlapping Lightning Bolt SVG Accent */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-2 right-1 sm:-top-4 sm:right-2 z-20 drop-shadow-[0_14px_28px_rgba(200,109,68,0.45)]"
+                className="pointer-events-none absolute -top-5 right-0 sm:-top-6 sm:right-1 z-20 drop-shadow-[0_14px_28px_rgba(200,109,68,0.45)]"
               >
                 <svg
                   width="116"
