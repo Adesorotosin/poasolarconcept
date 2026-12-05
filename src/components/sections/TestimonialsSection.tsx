@@ -76,7 +76,7 @@ export default function TestimonialsSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
           <div className="max-w-xl">
-            <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8A4E32] mb-4">
+            <p className="mb-5 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.18em] text-[#8A4E32] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.2em]">
               AND THE DIFFERENCE IS FELT EVERY DAY
             </p>
             <h2 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#14110F]">
