@@ -93,10 +93,9 @@ export default function StoryExperienceSection() {
       <section id="the-story" className="story-scene story-scene--interruption relative overflow-hidden bg-[#120D0A] py-24 text-[#F7F3EE] sm:py-32 lg:py-40">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-7 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <div className="lg:col-span-5">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D98963] sm:text-xs">
-              <span className="h-px w-8 bg-[#C86D44]" />
-              THE INTERRUPTION
-            </p>
+            <p className="mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#D98963] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
+                THE INTERRUPTION
+              </p>
             <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.4rem]">
               A power cut is
               <span className="mt-2 block font-serif font-normal italic text-[#D98963]">never just a power cut.</span>
@@ -144,8 +143,7 @@ export default function StoryExperienceSection() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
-              <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#925334] sm:text-xs">
-                <span className="h-px w-8 bg-[#C86D44]" />
+              <p className="mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#925334] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
                 FROM SUNLIGHT TO POWER
               </p>
               <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.6rem]">
@@ -239,8 +237,7 @@ export default function StoryExperienceSection() {
         <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
           <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D98963] sm:text-xs">
-                <span className="h-px w-8 bg-[#C86D44]" />
+              <p className="mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#D98963] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
                 ENERGY FOR REAL LIFE
               </p>
               <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.5rem]">
@@ -286,10 +283,9 @@ export default function StoryExperienceSection() {
       <section className="story-scene story-scene--approach bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-7 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <div className="lg:col-span-5">
-            <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#925334] sm:text-xs">
-              <span className="h-px w-8 bg-[#C86D44]" />
-              THE POA APPROACH
-            </p>
+            <p className="mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#925334] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
+                THE POA APPROACH
+              </p>
             <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.2rem]">
               Thought through.
               <br />
