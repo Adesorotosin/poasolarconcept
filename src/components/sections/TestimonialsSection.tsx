@@ -95,6 +95,7 @@ export default function TestimonialsSection() {
 
         <div
           className="testimonial-marquee"
+          role="region"
           aria-label="Illustrative customer stories"
         >
           <div className="testimonial-marquee-track">
