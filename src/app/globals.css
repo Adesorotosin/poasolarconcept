@@ -57,6 +57,31 @@ button, input, textarea, select { font: inherit; }
 .animate-fade-up:nth-child(4) { animation-delay: 270ms; }
 .animate-fade-up:nth-child(5) { animation-delay: 360ms; }
 
+@keyframes hero-image-enter {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hero-bolt-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+
+.hero-image-reveal {
+  animation: hero-image-enter 1.1s 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-bolt-float {
+  animation: hero-bolt-float 5.5s 1.1s ease-in-out infinite;
+}
+
+.hero-stats > div {
+  animation: fade-up 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-stats > div:nth-child(1) { animation-delay: 260ms; }
+.hero-stats > div:nth-child(2) { animation-delay: 380ms; }
+.hero-stats > div:nth-child(3) { animation-delay: 500ms; }
+
 /* Scroll reveals are enabled only after the observer has mounted.
    Without JavaScript, content remains visible. */
 @media (prefers-reduced-motion: no-preference) {
