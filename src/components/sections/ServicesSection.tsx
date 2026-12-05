@@ -25,7 +25,7 @@ const services: ServiceItem[] = [
     description:
       "A home that stays on. Custom solar systems for everyday comfort and energy independence.",
     icon: Home,
-    href: "#quote",
+    href: "/services/residential-solar",
   },
   {
     number: "02",
@@ -33,7 +33,7 @@ const services: ServiceItem[] = [
     description:
       "Power that works as hard as you do. Right-sized systems for offices, shops and businesses.",
     icon: Building2,
-    href: "#quote",
+    href: "/services/commercial-solar",
   },
   {
     number: "03",
@@ -41,7 +41,7 @@ const services: ServiceItem[] = [
     description:
       "Quality components. Lasting performance. Solar panels and equipment selected for your project.",
     icon: Sun,
-    href: "#quote",
+    href: "/services/solar-panels-equipment",
   },
   {
     number: "04",
@@ -49,7 +49,7 @@ const services: ServiceItem[] = [
     description:
       "Store the sun. Stay powered. Intelligent inverters and batteries that keep essentials running.",
     icon: BatteryCharging,
-    href: "#quote",
+    href: "/services/inverters-batteries",
   },
   {
     number: "05",
@@ -57,7 +57,7 @@ const services: ServiceItem[] = [
     description:
       "Protect every watt. Routine checks, troubleshooting and care to keep your system performing.",
     icon: Wrench,
-    href: "#quote",
+    href: "/services/maintenance-support",
   },
   {
     number: "06",
@@ -65,7 +65,7 @@ const services: ServiceItem[] = [
     description:
       "Start with clarity. Expert load assessments, system advice and a practical plan for going solar.",
     icon: MessageSquareText,
-    href: "#quote",
+    href: "/services/energy-consulting",
   },
 ];
 
