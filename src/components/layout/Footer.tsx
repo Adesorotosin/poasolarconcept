@@ -1,18 +1,19 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 const exploreLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Why POA", href: "#why-us" },
-  { label: "Our process", href: "#process" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Why POA", href: "/about" },
+  { label: "Our process", href: "/about#process" },
 ];
 
 const solutionLinks = [
-  { label: "Residential solar", href: "#services" },
-  { label: "Commercial solar", href: "#services" },
-  { label: "Inverters & batteries", href: "#services" },
-  { label: "Maintenance & consulting", href: "#services" },
+  { label: "Residential solar", href: "/services/residential-solar" },
+  { label: "Commercial solar", href: "/services/commercial-solar" },
+  { label: "Inverters & batteries", href: "/services/inverters-batteries" },
+  { label: "Maintenance & consulting", href: "/services/maintenance-support" },
 ];
 
 export default function Footer() {
@@ -27,24 +28,13 @@ export default function Footer() {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Brand Lockup */}
             <Link href="/" className="inline-flex items-center shrink-0 group">
-              <div className="flex flex-col leading-none text-[#16110E]">
-                <div className="flex items-center font-black tracking-tighter text-2xl sm:text-[1.75rem]">
-                  <span>PO</span>
-                  <span className="relative inline-flex items-center">
-                    A
-                    <span
-                      aria-hidden="true"
-                      className="ml-0.5 inline-block h-2.5 w-2.5 rounded-full bg-[#B55E37]"
-                    />
-                  </span>
-                </div>
-                <span className="text-[7.5px] sm:text-[8px] font-extrabold tracking-[0.26em] uppercase text-[#16110E]/90 mt-0.5">
-                  SOLAR CONCEPT
-                </span>
-                <span className="text-[5px] tracking-[0.14em] uppercase text-[#16110E]/60 mt-[1px]">
-                  UNLIMITED POWER SUPPLY
-                </span>
-              </div>
+              <Image
+                src="/images/poa-solar-logo.png"
+                alt="POA Solar Concept"
+                width={180}
+                height={100}
+                className="h-16 w-auto object-contain"
+              />
             </Link>
 
             {/* Center Headline */}
@@ -123,7 +113,7 @@ export default function Footer() {
               fully charged.
             </p>
             <Link
-              href="#quote"
+              href="/contact"
               className="mt-3.5 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#C46B43] hover:text-[#DC845C] transition-colors group"
             >
               <span>Start a conversation</span>
