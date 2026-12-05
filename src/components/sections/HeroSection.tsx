@@ -83,13 +83,13 @@ export default function HeroSection() {
               />
 
               {/* Tilted Hero Solar Card */}
-              <div className="relative z-10 mx-auto w-[92%] sm:w-[88%] aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.65)] border border-white/10 bg-[#1D1511]">
+              <div className="relative z-10 mx-auto w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.65)] bg-[#1D1511]">
                 <Image
                   src="/images/hero-solar.jpg"
                   alt="Residential rooftop solar panel installation at sunset"
                   fill
                   priority
-                  className="object-cover object-center"
+                  className="object-cover object-center scale-105"
                   sizes="(max-width: 768px) 92vw, 500px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/45 via-transparent to-transparent" />
