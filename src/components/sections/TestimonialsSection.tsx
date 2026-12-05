@@ -29,9 +29,9 @@ const testimonials: TestimonialItem[] = [
   },
 ];
 
-function TestimonialCards() {
+function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
   return (
-    <div className="testimonial-marquee-group">
+    <div className="testimonial-marquee-group" aria-hidden={duplicate || undefined}>
       {testimonials.map((item) => (
         <article
           key={item.headline}
@@ -99,38 +99,7 @@ export default function TestimonialsSection() {
         >
           <div className="testimonial-marquee-track">
             <TestimonialCards />
-            <div className="testimonial-marquee-group" aria-hidden="true">
-              {testimonials.map((item) => (
-                <article
-                  key={item.headline}
-                  className="testimonial-marquee-card flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9 shadow-[0_14px_38px_rgba(20,17,15,0.03)] border border-[#EDE7DF]"
-                >
-                  <div>
-                    <div className="flex items-start justify-between gap-4 mb-9">
-                      <span
-                        aria-hidden="true"
-                        className="font-serif text-5xl leading-none font-bold text-[#B55E37] select-none"
-                      >
-                        “
-                      </span>
-                      <span className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#8C847E] pt-1">
-                        {item.tag}
-                      </span>
-                    </div>
-                    <blockquote className="text-base sm:text-[17px] font-medium leading-[1.55] tracking-[-0.01em] text-[#14110F]">
-                      {item.quote}
-                    </blockquote>
-                  </div>
-                  <div className="mt-9 pt-6 border-t border-[#ECE7E1]">
-                    <p className="text-xs sm:text-[13.5px] font-semibold text-[#14110F]">
-                      {item.headline}
-                    </p>
-                    <p className="mt-1 text-xs text-[#8C847E]">
-                      {item.category}
-                    </p>
-                  </div>
-                </article>
-              ))}
+            <TestimonialCards duplicate />
             </div>
           </div>
         </div>
