@@ -179,6 +179,103 @@ button, input, textarea, select { font: inherit; }
   .story-transition::after { animation: none; }
 }
 
+
+/* Scroll-linked storytelling: scene motion follows the visitor's scroll position. */
+@keyframes story-scene-copy {
+  from {
+    opacity: 0.28;
+    transform: translate3d(0, 46px, 0);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+}
+
+@keyframes story-scene-image {
+  from { transform: scale(1.16) translate3d(0, -2.5%, 0); }
+  to { transform: scale(1) translate3d(0, 2.5%, 0); }
+}
+
+@keyframes story-card-arrive {
+  from {
+    opacity: 0.35;
+    transform: translate3d(0, 54px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes story-current-scroll {
+  from { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  to { transform: translateX(650%); opacity: 0; }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .story-scene--interruption > .mx-auto > div,
+    .story-scene--approach > .mx-auto > div {
+      animation: story-scene-copy linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 62%;
+    }
+
+    .story-scene--transformation > .relative.mx-auto > div:not([aria-hidden="true"]) {
+      animation: story-scene-copy linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 62%;
+    }
+
+    .story-scene--interruption .story-image-frame img,
+    .story-scene--approach .story-image-frame img {
+      animation: story-scene-image linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+      will-change: transform;
+    }
+
+    .story-scene--applications .story-application {
+      animation: story-card-arrive linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 58%;
+    }
+
+    .story-transition::after {
+      animation: story-current-scroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+
+/* Keep the story comfortable on touch screens and when motion is reduced. */
+@media (max-width: 767px) {
+  .story-scene--interruption,
+  .story-scene--transformation,
+  .story-scene--applications,
+  .story-scene--approach {
+    scroll-margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-scene--interruption > .mx-auto > div,
+  .story-scene--approach > .mx-auto > div,
+  .story-scene--transformation > .relative.mx-auto > div,
+  .story-scene--applications .story-application {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+  }
+}
+
 /* Scroll reveals are enabled only after the observer has mounted.
    Without JavaScript, content remains visible. */
 @media (prefers-reduced-motion: no-preference) {
