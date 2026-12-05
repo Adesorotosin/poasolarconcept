@@ -92,7 +92,7 @@ export default function QuoteInvitationSection() {
             {/* CTA Buttons */}
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="#contact"
+                href="/contact"
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#B55E37] px-7 py-4 text-xs sm:text-sm font-medium text-white shadow-[0_10px_28px_rgba(181,94,55,0.3)] hover:bg-[#9E4F2C] active:scale-[0.98] transition-all group"
               >
                 <span>Get a Free Solar Quote</span>

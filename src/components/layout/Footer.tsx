@@ -19,7 +19,6 @@ const solutionLinks = [
 export default function Footer() {
   return (
     <footer
-      id="contact"
       className="bg-[#0B0A09] text-[#F5F3F0] pt-10 pb-10 sm:pt-12 sm:pb-12"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">

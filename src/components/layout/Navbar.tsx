@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -14,12 +15,14 @@ const navLinks = [
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header className="fixed top-5 inset-x-0 z-50 px-4 sm:px-6 lg:px-10">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto max-w-7xl rounded-full bg-[#F5F3F0] px-5 py-2.5 sm:px-7 sm:py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] border border-white/60 transition-all"
+        className="mx-auto max-w-7xl rounded-full bg-[#F5F3F0]/90 backdrop-blur-xl px-5 py-2.5 sm:px-7 sm:py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] border border-white/60 transition-all"
       >
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
@@ -40,7 +43,12 @@ export default function Navbar() {
               <li key={link.label}>
                 <Link
                   href={link.href}
-                  className="text-sm font-medium text-[#1E1916]/85 hover:text-[#C86D44] transition-colors"
+                  aria-current={isActive(link.href) ? "page" : undefined}
+                  className={`text-sm font-medium transition-colors ${
+                    isActive(link.href)
+                      ? "text-[#C86D44]"
+                      : "text-[#1E1916]/85 hover:text-[#C86D44]"
+                  }`}
                 >
                   {link.label}
                 </Link>
@@ -64,6 +72,7 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-menu"
             aria-label="Toggle navigation menu"
             className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-[#16110E] hover:bg-black/5 transition-colors"
           >
@@ -73,7 +82,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown */}
         {mobileOpen && (
-          <div className="md:hidden mt-3 pt-3 pb-2 border-t border-black/10 flex flex-col gap-3">
+          <div id="mobile-menu" className="md:hidden mt-3 pt-3 pb-2 border-t border-black/10 flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.label}

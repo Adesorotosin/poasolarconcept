@@ -129,7 +129,7 @@ export default function SavingsCalculatorSection() {
 
               {/* Custom Range Slider */}
               <div className="relative pt-2 pb-1">
-                <div className="relative flex items-center h-5">
+                <div className="group relative flex items-center h-5">
                   {/* Track Background */}
                   <div className="w-full h-1.5 rounded-full bg-[#E8E2DC] overflow-hidden">
                     <div
@@ -141,7 +141,7 @@ export default function SavingsCalculatorSection() {
                   {/* Custom Circular Thumb Indicator */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 rounded-full bg-white border-[3px] border-[#B55E37] shadow-sm transition-all duration-75"
+                    className="pointer-events-none absolute h-4 w-4 -translate-x-1/2 rounded-full bg-white border-[3px] border-[#B55E37] shadow-sm transition-all duration-75 group-has-[:focus-visible]:ring-4 group-has-[:focus-visible]:ring-[#B55E37]/30"
                     style={{ left: `${progressPercent}%` }}
                   />
 
@@ -162,7 +162,7 @@ export default function SavingsCalculatorSection() {
                 {/* Min / Max Bounds */}
                 <div className="mt-2 flex items-center justify-between text-[11px] font-medium text-[#7A726C]">
                   <span>₦20,000</span>
-                  <span>₦500,000+</span>
+                  <span>₦500,000</span>
                 </div>
               </div>
             </div>
@@ -170,7 +170,7 @@ export default function SavingsCalculatorSection() {
             {/* Bottom CTA Button */}
             <div className="mt-9 pt-2">
               <Link
-                href="#quote"
+                href="/contact"
                 className="inline-flex items-center gap-3 rounded-full bg-[#B55E37] px-7 py-4 text-xs sm:text-sm font-medium text-white shadow-[0_10px_26px_rgba(181,94,55,0.28)] hover:bg-[#9E4F2C] active:scale-[0.98] transition-all group"
               >
                 <span>Get My Personalised Estimate</span>

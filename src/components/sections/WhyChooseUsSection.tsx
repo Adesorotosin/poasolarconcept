@@ -109,7 +109,7 @@ export default function WhyChooseUsSection() {
             {/* Dark Pill CTA */}
             <div className="mt-10">
               <Link
-                href="#contact"
+                href="/about"
                 className="inline-flex items-center gap-2.5 rounded-full bg-[#181513] px-6 py-3.5 text-xs sm:text-sm font-medium text-[#F5F3F0] shadow-sm hover:bg-[#C86D44] active:scale-[0.98] transition-all group"
               >
                 <span>Get to know POA</span>

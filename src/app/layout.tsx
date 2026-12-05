@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -7,11 +8,23 @@ export const metadata: Metadata = {
     template: "%s | POA Solar Concept",
   },
   description: "Solar installation, equipment and support for homes and businesses. Explore practical solar solutions with POA Solar Concept.",
+  openGraph: {
+    title: "POA Solar Concept | Unlimited Power Supply",
+    description: "Smart solar for homes and businesses across Nigeria.",
+    siteName: "POA Solar Concept",
+    locale: "en_NG",
+    type: "website",
+    images: [{ url: "/images/hero-solar.jpg", alt: "Rooftop solar installation at sunset" }],
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#120D0A",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" className={GeistSans.variable}>
       <body>{children}</body>
     </html>
   );

@@ -22,7 +22,7 @@ const stats = [
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-[#120D0A] text-[#F5F3F0] pt-32 pb-10 sm:pt-36 lg:pt-40 flex flex-col justify-between">
+    <section className="relative min-h-svh overflow-hidden bg-[#120D0A] text-[#F5F3F0] pt-32 pb-10 sm:pt-36 lg:pt-40 flex flex-col justify-between">
       {/* Ambient Warm Radial Glow */}
       <div
         aria-hidden="true"
@@ -37,7 +37,7 @@ export default function HeroSection() {
       <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10 my-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8">
           {/* Left Column: Copy & CTAs */}
-          <div className="lg:col-span-6 flex flex-col items-start">
+          <div className="lg:col-span-6 flex flex-col items-start [&>*]:animate-fade-up">
             <p className="text-[11px] sm:text-xs font-medium tracking-[0.22em] uppercase text-[#A89E96] mb-5">
               BUILT FOR NIGERIA. POWERED BY THE SUN.
             </p>
@@ -55,7 +55,7 @@ export default function HeroSection() {
             {/* CTA Buttons */}
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
-                href="#quote"
+                href="/contact"
                 className="inline-flex items-center gap-3 rounded-full bg-[#C86D44] px-7 py-4 text-sm sm:text-base font-medium text-white shadow-[0_10px_30px_rgba(200,109,68,0.3)] hover:bg-[#b55e37] active:scale-[0.98] transition-all group"
               >
                 <span>Get a Free Solar Quote</span>
