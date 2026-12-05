@@ -131,7 +131,7 @@ button, input, textarea, select { font: inherit; }
 .story-transition {
   position: relative;
   z-index: 2;
-  height: clamp(3.5rem, 8vw, 7rem);
+  height: clamp(2.5rem, 6vw, 5rem);
   overflow: hidden;
   isolation: isolate;
 }
@@ -140,7 +140,7 @@ button, input, textarea, select { font: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  opacity: 0.9;
+  opacity: 0.55;
 }
 
 .story-transition::after {
@@ -151,16 +151,16 @@ button, input, textarea, select { font: inherit; }
   width: 22%;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(217, 137, 99, 0.2), #D98963, rgba(217, 137, 99, 0.2), transparent);
-  box-shadow: 0 0 18px rgba(217, 137, 99, 0.45);
-  animation: story-current 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  box-shadow: 0 0 10px rgba(217, 137, 99, 0.22);
+  animation: story-current 7.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
 }
 
 .story-transition--dark-light {
-  background: linear-gradient(180deg, #120D0A 0%, #241811 38%, #F2EDE6 100%);
+  background: linear-gradient(180deg, #120D0A 0%, #17120F 34%, #34251D 58%, #F2EDE6 100%);
 }
 
 .story-transition--light-dark {
-  background: linear-gradient(180deg, #F2EDE6 0%, #B9A89A 48%, #17120F 100%);
+  background: linear-gradient(180deg, #F2EDE6 0%, #D8CFC5 42%, #5A4031 76%, #17120F 100%);
 }
 
 @keyframes story-current {
