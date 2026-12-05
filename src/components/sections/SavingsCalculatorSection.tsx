@@ -44,7 +44,7 @@ export default function SavingsCalculatorSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
           <div className="max-w-xl">
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8A4E32] mb-4">
-              / 04 — MAKE THE NUMBERS WORK
+              WHEN THE NUMBERS START TO MAKE SENSE
             </p>
             <h2 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#14110F]">
               Less spent on power.
@@ -60,7 +60,7 @@ export default function SavingsCalculatorSection() {
         </div>
 
         {/* Split Interactive Calculator Card */}
-        <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white shadow-[0_24px_60px_rgba(20,17,15,0.06)] grid grid-cols-1 lg:grid-cols-12">
+        <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white shadow-[0_12px_36px_rgba(20,17,15,0.035)] grid grid-cols-1 lg:grid-cols-12">
           {/* Left Panel: Controls */}
           <div className="lg:col-span-7 p-7 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div>
