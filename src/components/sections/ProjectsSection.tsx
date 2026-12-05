@@ -17,7 +17,7 @@ const featuredProject: ProjectItem = {
   title: "A brighter kind of home.",
   image: "/images/project-residential.jpg",
   alt: "Modern residential home in Nigeria equipped with rooftop solar panels at dusk",
-  href: "#projects",
+  href: "/projects#residential",
 };
 
 const sideProjects: ProjectItem[] = [
@@ -27,7 +27,7 @@ const sideProjects: ProjectItem[] = [
     title: "Built for business continuity.",
     image: "/images/project-commercial.jpg",
     alt: "Commercial warehouse and industrial facility with large rooftop solar array",
-    href: "#projects",
+    href: "/projects#commercial",
   },
   {
     id: "battery",
@@ -35,7 +35,7 @@ const sideProjects: ProjectItem[] = [
     title: "Ready when you need it.",
     image: "/images/project-battery.jpg",
     alt: "Wall-mounted solar battery storage and inverter system",
-    href: "#projects",
+    href: "/projects#battery",
   },
 ];
 
@@ -115,7 +115,7 @@ export default function ProjectsSection() {
               See what a brighter energy future looks like.
             </p>
             <Link
-              href="#projects"
+              href="/projects"
               className="mt-3 inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#9E5634] hover:text-[#7F4225] transition-colors group"
             >
               <span>Explore Our Projects</span>
