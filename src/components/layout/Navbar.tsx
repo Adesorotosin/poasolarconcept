@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -23,24 +24,14 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="flex flex-col leading-none text-[#16110E]">
-              <div className="flex items-center font-black tracking-tighter text-xl sm:text-2xl">
-                <span>PO</span>
-                <span className="relative inline-flex items-center">
-                  A
-                  <span
-                    aria-hidden="true"
-                    className="ml-0.5 inline-block h-2 w-2 rounded-full bg-[#C86D44]"
-                  />
-                </span>
-              </div>
-              <span className="text-[7px] sm:text-[8px] font-extrabold tracking-[0.26em] uppercase text-[#16110E]/90 mt-0.5">
-                SOLAR CONCEPT
-              </span>
-              <span className="text-[4.5px] tracking-[0.14em] uppercase text-[#16110E]/60 mt-[1px]">
-                UNLIMITED POWER SUPPLY
-              </span>
-            </div>
+            <Image
+              src="/images/poa-solar-logo.png"
+              alt="POA Solar Concept"
+              width={64}
+              height={64}
+              priority
+              className="h-12 w-12 object-contain"
+            />
           </Link>
 
           {/* Desktop Links */}
