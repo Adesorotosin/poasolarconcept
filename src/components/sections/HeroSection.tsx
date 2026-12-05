@@ -83,7 +83,7 @@ export default function HeroSection() {
               />
 
               {/* Tilted Hero Solar Card */}
-              <div className="relative z-10 mx-auto w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.65)] bg-[#1D1511]">
+              <div className="hero-image-reveal relative z-10 mx-auto w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_28px_60px_rgba(0,0,0,0.65)] bg-[#1D1511]">
                 <Image
                   src="/images/hero-solar.jpg"
                   alt="Residential rooftop solar panel installation at sunset"
@@ -98,7 +98,7 @@ export default function HeroSection() {
               {/* Overlapping Lightning Bolt SVG Accent */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -top-5 right-0 sm:-top-6 sm:right-1 z-20 drop-shadow-[0_14px_28px_rgba(200,109,68,0.45)]"
+                className="hero-bolt-float pointer-events-none absolute -top-5 right-0 sm:-top-6 sm:right-1 z-20 drop-shadow-[0_14px_28px_rgba(200,109,68,0.45)]"
               >
                 <svg
                   width="116"
@@ -134,7 +134,7 @@ export default function HeroSection() {
             </div>
 
             {/* Staggered Metric Cards */}
-            <div className="relative z-20 -mt-6 sm:-mt-8 w-full max-w-[560px] grid grid-cols-3 gap-3 sm:gap-4 items-end">
+            <div className="hero-stats relative z-20 -mt-6 sm:-mt-8 w-full max-w-[560px] grid grid-cols-3 gap-3 sm:gap-4 items-end">
               {stats.map((stat) => (
                 <div
                   key={stat.label}
