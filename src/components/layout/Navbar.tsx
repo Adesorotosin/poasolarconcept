@@ -6,10 +6,10 @@ import Image from "next/image";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
 const navLinks = [
-  { label: "Services", href: "#services" },
-  { label: "Projects", href: "#projects" },
-  { label: "Why Us", href: "#why-us" },
-  { label: "Contact", href: "#contact" },
+  { label: "Services", href: "/services" },
+  { label: "Projects", href: "/projects" },
+  { label: "Why Us", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
@@ -51,7 +51,7 @@ export default function Navbar() {
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center">
             <Link
-              href="#quote"
+              href="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#b55e37] active:scale-[0.98] transition-all group"
             >
               <span>Get a Quote</span>
