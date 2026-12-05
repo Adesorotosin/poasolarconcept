@@ -8,7 +8,7 @@ export default function QuoteInvitationSection() {
       className="bg-[#EAE8E6] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0F0D0C] px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-[0_24px_60px_rgba(15,13,12,0.18)]">
+        <div className="relative overflow-hidden rounded-[28px] bg-[#0F0D0C] px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-[0_14px_38px_rgba(15,13,12,0.10)]">
           {/* Warm Copper Ambient Glow Behind Graphic */}
           <div
             aria-hidden="true"
