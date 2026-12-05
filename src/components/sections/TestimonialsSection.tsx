@@ -35,7 +35,7 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
       {testimonials.map((item) => (
         <article
           key={item.headline}
-          className="testimonial-marquee-card flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9 shadow-[0_14px_38px_rgba(20,17,15,0.03)] border border-[#EDE7DF] transition-transform duration-300 hover:-translate-y-1"
+          className="testimonial-marquee-card flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9 shadow-[0_8px_24px_rgba(20,17,15,0.02)] border border-[#EDE7DF] transition-transform duration-300 hover:-translate-y-1"
         >
           <div>
             <div className="flex items-start justify-between gap-4 mb-9">
@@ -77,7 +77,7 @@ export default function TestimonialsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
           <div className="max-w-xl">
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8A4E32] mb-4">
-              / 06 — LIFE ON THE BRIGHTER SIDE
+              AND THE DIFFERENCE IS FELT EVERY DAY
             </p>
             <h2 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#14110F]">
               Power you feel.
