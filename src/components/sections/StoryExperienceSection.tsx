@@ -51,7 +51,6 @@ const stages = [
 
 const applications = [
   {
-    number: "01",
     type: "RESIDENTIAL",
     title: "A home that keeps its rhythm.",
     copy: "Thoughtful systems for the routines, comfort and essentials that make a house feel like home.",
@@ -60,7 +59,6 @@ const applications = [
     icon: House,
   },
   {
-    number: "02",
     type: "COMMERCIAL",
     title: "A business that stays focused.",
     copy: "Energy planning that considers your operating hours, equipment and the cost of interruptions.",
@@ -69,7 +67,6 @@ const applications = [
     icon: Building2,
   },
   {
-    number: "03",
     type: "BACKUP & STORAGE",
     title: "The essentials, within reach.",
     copy: "Battery and backup options shaped around the appliances and equipment you need to keep running.",
@@ -331,7 +328,6 @@ export default function StoryExperienceSection() {
           </div>
         </div>
       </section>
-      <div aria-hidden="true" className="story-transition story-transition--light-cream" />
     </>
   );
 }
