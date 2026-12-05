@@ -16,7 +16,6 @@ import {
 
 const stages = [
   {
-    number: "01",
     label: "Capture",
     title: "It starts with sunlight.",
     description:
@@ -25,7 +24,6 @@ const stages = [
     icon: Sun,
   },
   {
-    number: "02",
     label: "Convert",
     title: "Make energy usable.",
     description:
@@ -34,7 +32,6 @@ const stages = [
     icon: Zap,
   },
   {
-    number: "03",
     label: "Store",
     title: "Keep energy for later.",
     description:
@@ -43,7 +40,6 @@ const stages = [
     icon: BatteryCharging,
   },
   {
-    number: "04",
     label: "Power",
     title: "Put it to work.",
     description:
@@ -97,12 +93,12 @@ export default function StoryExperienceSection() {
 
   return (
     <>
-      <section id="the-story" className="relative overflow-hidden bg-[#120D0A] py-24 text-[#F7F3EE] sm:py-32 lg:py-40">
+      <section id="the-story" className="story-scene story-scene--interruption relative overflow-hidden bg-[#120D0A] py-24 text-[#F7F3EE] sm:py-32 lg:py-40">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-7 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <div className="lg:col-span-5">
             <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D98963] sm:text-xs">
               <span className="h-px w-8 bg-[#C86D44]" />
-              CHAPTER 01 <span className="text-white/30">/</span> THE INTERRUPTION
+              THE INTERRUPTION
             </p>
             <h2 className="max-w-xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.4rem]">
               A power cut is
@@ -144,14 +140,16 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <section id="how-solar-works" className="relative overflow-hidden bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
+      <div aria-hidden="true" className="story-transition story-transition--dark-light" />
+
+      <section id="how-solar-works" className="story-scene story-scene--transformation relative overflow-hidden bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-20 h-96 w-96 rounded-full bg-[#C86D44]/10 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
           <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7">
               <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#925334] sm:text-xs">
                 <span className="h-px w-8 bg-[#C86D44]" />
-                CHAPTER 02 <span className="text-[#B8A99B]">/</span> THE TRANSFORMATION
+                FROM SUNLIGHT TO POWER
               </p>
               <h2 className="max-w-3xl text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.6rem]">
                 Sunlight has a
@@ -171,7 +169,7 @@ export default function StoryExperienceSection() {
               <div className="rounded-[1.7rem] border border-[#DED4C9] bg-[#E9E1D7] p-5 sm:p-8 lg:p-10">
                 <div className="flex items-center justify-between gap-4">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#8C7C70] sm:text-[10px]">Explore the energy flow</p>
-                  <span className="rounded-full bg-white/75 px-3 py-1.5 text-[9px] font-semibold tracking-[0.15em] text-[#925334]">{active.number} / 04</span>
+                  <span className="rounded-full bg-white/75 px-3 py-1.5 text-[9px] font-semibold tracking-[0.15em] text-[#925334]">{active.label}</span>
                 </div>
 
                 <div className="relative mt-10 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-4 sm:gap-2">
@@ -180,7 +178,7 @@ export default function StoryExperienceSection() {
                     const selected = activeStage === index;
                     return (
                       <button
-                        key={stage.number}
+                        key={stage.label}
                         type="button"
                         onClick={() => setActiveStage(index)}
                         aria-pressed={selected}
@@ -219,7 +217,7 @@ export default function StoryExperienceSection() {
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#17120F] text-[#F0B18F]">
                   <ActiveIcon className="h-6 w-6" />
                 </div>
-                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A65A38]">Stage {active.number}</p>
+                <p className="mt-7 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#A65A38]">IN THIS STAGE</p>
                 <h3 className="mt-3 text-3xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-4xl">{active.title}</h3>
                 <p className="mt-5 text-sm leading-7 text-[#625850] sm:text-base">{active.description}</p>
                 <div className="mt-8 flex items-center gap-3">
@@ -238,13 +236,15 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <section id="solutions" className="bg-[#17120F] py-24 text-[#F7F3EE] sm:py-32 lg:py-36">
+      <div aria-hidden="true" className="story-transition story-transition--light-dark" />
+
+      <section id="solutions" className="story-scene story-scene--applications bg-[#17120F] py-24 text-[#F7F3EE] sm:py-32 lg:py-36">
         <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
           <div className="flex flex-col justify-between gap-7 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
               <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#D98963] sm:text-xs">
                 <span className="h-px w-8 bg-[#C86D44]" />
-                CHAPTER 03 <span className="text-white/30">/</span> MADE FOR YOUR WORLD
+                ENERGY FOR REAL LIFE
               </p>
               <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.5rem]">
                 Different spaces.
@@ -262,7 +262,7 @@ export default function StoryExperienceSection() {
             {applications.map((item) => {
               const Icon = item.icon;
               return (
-                <Link key={item.number} href="/services" className="story-application group relative min-h-[430px] overflow-hidden rounded-[1.4rem] bg-[#2A1D16] sm:min-h-[490px]">
+                <Link key={item.type} href="/services" className="story-application group relative min-h-[430px] overflow-hidden rounded-[1.4rem] bg-[#2A1D16] sm:min-h-[490px]">
                   <Image src={item.image} alt={item.alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.055]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A] via-[#120D0A]/30 to-transparent" />
                   <div className="relative flex min-h-[430px] flex-col justify-between p-6 sm:min-h-[490px] sm:p-7">
@@ -271,7 +271,7 @@ export default function StoryExperienceSection() {
                       <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/20 text-white backdrop-blur transition-all group-hover:border-[#D98963] group-hover:bg-[#C86D44]"><Icon className="h-5 w-5" /></span>
                     </div>
                     <div>
-                      <p className="text-[10px] font-semibold tracking-[0.2em] text-[#E6B69D]">{item.number} <span className="text-white/40">/ POA SOLUTIONS</span></p>
+                      <p className="text-[10px] font-semibold tracking-[0.2em] text-[#E6B69D]">POA SOLUTIONS</p>
                       <h3 className="mt-3 max-w-xs text-2xl font-semibold leading-tight tracking-[-0.035em] text-white sm:text-3xl">{item.title}</h3>
                       <p className="mt-3 max-w-sm text-xs leading-6 text-white/75 sm:text-sm">{item.copy}</p>
                       <span className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-white">Explore solutions <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
@@ -284,12 +284,14 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <section className="bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
+      <div aria-hidden="true" className="story-transition story-transition--dark-light" />
+
+      <section className="story-scene story-scene--approach bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-7 lg:grid-cols-12 lg:gap-16 lg:px-10">
           <div className="lg:col-span-5">
             <p className="mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#925334] sm:text-xs">
               <span className="h-px w-8 bg-[#C86D44]" />
-              CHAPTER 04 <span className="text-[#B8A99B]">/</span> THE POA APPROACH
+              THE POA APPROACH
             </p>
             <h2 className="text-4xl font-semibold leading-[1.02] tracking-[-0.055em] sm:text-5xl lg:text-[4.2rem]">
               Thought through.
@@ -329,6 +331,7 @@ export default function StoryExperienceSection() {
           </div>
         </div>
       </section>
+      <div aria-hidden="true" className="story-transition story-transition--light-cream" />
     </>
   );
 }
