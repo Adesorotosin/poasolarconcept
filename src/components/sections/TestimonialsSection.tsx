@@ -101,7 +101,6 @@ export default function TestimonialsSection() {
           <div className="testimonial-marquee-track">
             <TestimonialCards />
             <TestimonialCards duplicate />
-            </div>
           </div>
         </div>
       </div>
