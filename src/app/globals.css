@@ -57,25 +57,25 @@ button, input, textarea, select { font: inherit; }
 .animate-fade-up:nth-child(5) { animation-delay: 360ms; }
 
 .story-hero-image {
-  animation: story-image-enter 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: story-image-enter 1.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .story-hero-kicker,
-.story-hero-title {
-  animation: story-copy-enter 900ms 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.story-hero-title,
+.story-hero-note {
+  animation: story-copy-enter 950ms 180ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.story-hero-title {
-  animation-delay: 280ms;
-}
+.story-hero-title { animation-delay: 280ms; }
+.story-hero-note { animation-delay: 520ms; }
 
 @keyframes story-image-enter {
-  from { opacity: 0.5; transform: scale(1.07); }
+  from { opacity: 0.45; transform: scale(1.075); }
   to { opacity: 1; transform: scale(1); }
 }
 
 @keyframes story-copy-enter {
-  from { opacity: 0; transform: translateY(24px); }
+  from { opacity: 0; transform: translateY(26px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -87,29 +87,38 @@ button, input, textarea, select { font: inherit; }
   transform: scale(1.035);
 }
 
-.story-scenario-copy {
-  animation: story-copy-enter 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.story-stage-copy {
+  animation: story-copy-enter 480ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
-.story-energy-pulse {
-  animation: energy-pulse 2.2s ease-in-out infinite;
+.story-stage-connector {
+  position: absolute;
+  z-index: 0;
+  top: 2.75rem;
+  left: calc(50% + 2.8rem);
+  width: calc(100% - 5.6rem);
+  border-top: 1px dashed rgba(166, 90, 56, 0.5);
 }
 
-@keyframes energy-pulse {
-  0%, 100% { opacity: 0.35; transform: translateY(-50%) scaleX(0.7); }
-  50% { opacity: 1; transform: translateY(-50%) scaleX(1); }
+.story-stage-connector::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #B76540;
+  animation: stage-flow 2.6s ease-in-out infinite;
 }
 
-@media (min-width: 640px) {
-  .story-system-stage:not(:last-child)::after {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    top: 2.9rem;
-    left: calc(50% + 3.1rem);
-    width: calc(100% - 6.2rem);
-    border-top: 1px dashed rgba(166, 90, 56, 0.45);
-  }
+@keyframes stage-flow {
+  from { transform: translateX(0); opacity: 0.35; }
+  to { transform: translateX(100%); opacity: 1; }
+}
+
+.story-application img {
+  will-change: transform;
 }
 
 /* Scroll reveals are enabled only after the observer has mounted.
