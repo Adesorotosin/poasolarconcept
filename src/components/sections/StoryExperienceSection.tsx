@@ -314,7 +314,7 @@ export default function StoryExperienceSection() {
           </div>
 
           <div className="relative lg:col-span-7">
-            <div className="relative aspect-[5/4] overflow-hidden rounded-[1.6rem] bg-[#2A1D16] sm:aspect-[6/4]">
+            <div className="story-image-frame relative aspect-[5/4] overflow-hidden rounded-[1.6rem] bg-[#2A1D16] sm:aspect-[6/4]">
               <Image src="/images/why-choose-us.jpg" alt="Solar professionals working on an installation" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
               <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/65 via-transparent to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4 sm:bottom-8 sm:left-8 sm:right-8">
