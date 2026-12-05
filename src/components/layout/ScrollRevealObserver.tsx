@@ -12,7 +12,7 @@ const staggeredCardSelectors = [
 export default function ScrollRevealObserver() {
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(
-      "main section[id] > div.mx-auto"
+      "main section[id]:not(.story-scene) > div.mx-auto"
     );
 
     if (
