@@ -121,6 +121,64 @@ button, input, textarea, select { font: inherit; }
   will-change: transform;
 }
 
+
+/* Story scenes blend into one another instead of ending as isolated panels. */
+.story-scene {
+  position: relative;
+  isolation: isolate;
+}
+
+.story-transition {
+  position: relative;
+  z-index: 2;
+  height: clamp(3.5rem, 8vw, 7rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.story-transition::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.9;
+}
+
+.story-transition::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -22%;
+  width: 22%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(217, 137, 99, 0.2), #D98963, rgba(217, 137, 99, 0.2), transparent);
+  box-shadow: 0 0 18px rgba(217, 137, 99, 0.45);
+  animation: story-current 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.story-transition--dark-light {
+  background: linear-gradient(180deg, #120D0A 0%, #241811 38%, #F2EDE6 100%);
+}
+
+.story-transition--light-dark {
+  background: linear-gradient(180deg, #F2EDE6 0%, #B9A89A 48%, #17120F 100%);
+}
+
+@keyframes story-current {
+  0% { transform: translateX(0); opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { transform: translateX(650%); opacity: 0; }
+}
+
+.story-scene .story-image-frame,
+.story-scene > div > div[class*="aspect-"] {
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-transition::after { animation: none; }
+}
+
 /* Scroll reveals are enabled only after the observer has mounted.
    Without JavaScript, content remains visible. */
 @media (prefers-reduced-motion: no-preference) {
