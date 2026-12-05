@@ -89,7 +89,7 @@ export default function HeroSection() {
                   alt="Residential rooftop solar panel installation at sunset"
                   fill
                   priority
-                  className="object-cover object-center scale-[1.19]"
+                  className="object-cover object-center scale-[1.21]"
                   sizes="(max-width: 768px) 92vw, 500px"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#120D0A]/45 via-transparent to-transparent" />
