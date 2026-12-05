@@ -21,9 +21,8 @@ export default function HeroSection() {
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10">
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="max-w-4xl lg:col-span-9">
-            <p className="story-hero-kicker mb-6 flex items-center gap-3 text-[10px] font-semibold uppercase tracking-[0.28em] text-[#E6B69D] sm:text-xs">
-              <span className="h-px w-9 bg-[#C86D44]" />
-              POA SOLAR CONCEPT <span className="text-white/35">/</span> ENERGY, REIMAGINED
+            <p className="story-hero-kicker mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F0C1A8] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
+              POA SOLAR CONCEPT / ENERGY, REIMAGINED
             </p>
 
             <h1 className="story-hero-title max-w-5xl text-[clamp(3.4rem,9.2vw,8.8rem)] font-semibold leading-[0.88] tracking-[-0.075em]">
