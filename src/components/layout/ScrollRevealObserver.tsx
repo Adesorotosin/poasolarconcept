@@ -2,6 +2,13 @@
 
 import { useEffect } from "react";
 
+const staggeredCardSelectors = [
+  "section#services .grid > a",
+  "section#process .grid > div",
+  "section#projects .grid a.group",
+  "section#testimonials .grid > article",
+];
+
 export default function ScrollRevealObserver() {
   useEffect(() => {
     const targets = document.querySelectorAll<HTMLElement>(
@@ -41,6 +48,16 @@ export default function ScrollRevealObserver() {
 
       element.classList.add("scroll-reveal", "is-ready");
       observer.observe(element);
+    });
+
+    staggeredCardSelectors.forEach((selector) => {
+      document.querySelectorAll<HTMLElement>(selector).forEach((card, index) => {
+        card.classList.add("scroll-reveal-item");
+        card.style.setProperty(
+          "--reveal-item-delay",
+          `${Math.min(index * 90, 360)}ms`
+        );
+      });
     });
 
     return () => observer.disconnect();
