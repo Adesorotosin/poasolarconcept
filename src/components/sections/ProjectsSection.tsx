@@ -51,7 +51,7 @@ function ProjectCard({
   return (
     <Link
       href={project.href}
-      className={`group relative block overflow-hidden rounded-[24px] bg-[#241C17] shadow-[0_18px_45px_rgba(20,17,15,0.08)] ${className}`}
+      className={`group relative block overflow-hidden rounded-[24px] bg-[#241C17] shadow-none ${className}`}
     >
       <Image
         src={project.image}
@@ -69,7 +69,7 @@ function ProjectCard({
 
       {/* Bottom Floating Caption Pill */}
       <div className="relative z-10 flex h-full items-end p-4 sm:p-5">
-        <div className="flex w-full items-center justify-between gap-4 rounded-[18px] bg-[#F7F4EF] px-5 py-4 sm:px-6 sm:py-4.5 shadow-[0_10px_28px_rgba(0,0,0,0.14)] transition-transform duration-300 group-hover:-translate-y-0.5">
+        <div className="flex w-full items-center justify-between gap-4 rounded-[18px] bg-[#F7F4EF] px-5 py-4 sm:px-6 sm:py-4.5 shadow-[0_6px_18px_rgba(0,0,0,0.09)] transition-transform duration-300 group-hover:-translate-y-0.5">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9E5634]">
               {project.category}
@@ -99,7 +99,7 @@ export default function ProjectsSection() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 lg:gap-12 mb-12 sm:mb-14">
           <div className="max-w-xl">
             <p className="text-[11px] font-semibold tracking-[0.2em] uppercase text-[#8A4E32] mb-4">
-              / 05 — THE POSSIBILITIES, IN PICTURE
+              NOW, PICTURE WHAT'S POSSIBLE
             </p>
             <h2 className="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[#14110F]">
               Good energy.
