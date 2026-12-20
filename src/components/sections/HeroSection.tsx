@@ -8,19 +8,19 @@ export default function HeroSection() {
   return (
     <section className="story-hero relative isolate flex min-h-[92svh] items-end overflow-hidden bg-[#120D0A] pb-8 pt-36 text-[#F7F3EE] sm:min-h-svh sm:pb-12 lg:pb-14">
       <Image
-        src="/images/hero-solar.jpg"
-        alt="Solar panels catching the warm light of the evening"
+        src="/images/poa-hero-solar.webp"
+        alt="A Nigerian family looking towards their solar-powered home at sunset"
         fill
         priority
         sizes="100vw"
-        className="story-hero-image -z-20 object-cover object-center"
+        className="story-hero-image -z-20 object-cover object-[58%_center] sm:object-center"
       />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,13,10,0.94)_0%,rgba(18,13,10,0.72)_42%,rgba(18,13,10,0.12)_100%)]" />
-      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(18,13,10,0.9)_0%,rgba(18,13,10,0.08)_58%,rgba(18,13,10,0.22)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(18,13,10,0.76)_0%,rgba(18,13,10,0.48)_38%,rgba(18,13,10,0.12)_76%,rgba(18,13,10,0.04)_100%)]" />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(0deg,rgba(18,13,10,0.78)_0%,rgba(18,13,10,0.12)_48%,rgba(18,13,10,0.08)_100%)]" />
 
       <div className="mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10">
         <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-8">
-          <div className="max-w-4xl lg:col-span-9">
+          <div className="max-w-3xl lg:col-span-8">
             <p className="story-hero-kicker mb-6 inline-flex w-fit max-w-full rounded-full border border-[#C86D44] px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-[#F0C1A8] sm:px-5 sm:py-2.5 sm:text-[10px] sm:tracking-[0.24em]">
               POA SOLAR CONCEPT / ENERGY, REIMAGINED
             </p>
@@ -57,7 +57,7 @@ export default function HeroSection() {
             </div>
           </div>
 
-          <div className="hidden lg:col-span-3 lg:flex lg:justify-end">
+          <div className="hidden lg:col-span-4 lg:flex lg:justify-end">
             <div className="story-hero-note max-w-[220px] border-l border-[#D98963]/70 pl-5 pb-1">
               <MoveDownRight className="mb-7 h-5 w-5 text-[#D98963]" />
               <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-white/55">A more considered approach</p>
