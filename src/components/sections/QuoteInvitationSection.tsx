@@ -8,7 +8,7 @@ export default function QuoteInvitationSection() {
       className="bg-[#EAE8E6] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
-        <div className="relative overflow-hidden rounded-[28px] bg-[#0F0D0C] px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-[0_14px_38px_rgba(15,13,12,0.10)]">
+        <div className="relative overflow-hidden rounded-[28px] bg-[#0F0D0C] px-7 py-14 sm:px-12 sm:py-16 lg:px-16 lg:py-20 shadow-none">
           {/* Warm Copper Ambient Glow Behind Graphic */}
           <div
             aria-hidden="true"
@@ -93,7 +93,7 @@ export default function QuoteInvitationSection() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#B55E37] px-7 py-4 text-xs sm:text-sm font-medium text-white shadow-[0_10px_28px_rgba(181,94,55,0.3)] hover:bg-[#9E4F2C] active:scale-[0.98] transition-all group"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#B55E37] px-7 py-4 text-xs sm:text-sm font-medium text-white shadow-none hover:bg-[#9E4F2C] active:scale-[0.98] transition-all group"
               >
                 <span>Get a Free Solar Quote</span>
                 <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
