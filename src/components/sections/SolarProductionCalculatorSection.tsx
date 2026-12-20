@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { useState, type FormEvent } from "react";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -16,38 +16,9 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-type GeoResult = {
-  name: string;
-  country?: string;
-  admin1?: string;
-  latitude: number;
-  longitude: number;
-};
-
-type WeatherDay = {
-  date: string;
-  code: number;
-  high: number;
-  low: number;
-  rainChance: number;
-  radiation: number;
-};
-
-type WeatherResult = {
-  place: string;
-  current: {
-    temperature: number;
-    cloudCover: number;
-    code: number;
-  };
-  days: WeatherDay[];
-};
-
-type GeocodingResponse = {
-  results?: GeoResult[];
-};
-
-type ForecastResponse = {
+type WeatherApiResponse = {
+  error?: string;
+  place?: string;
   current?: {
     temperature_2m?: number;
     cloud_cover?: number;
@@ -55,11 +26,11 @@ type ForecastResponse = {
   };
   daily?: {
     time?: string[];
-    weather_code?: number[];
-    temperature_2m_max?: number[];
-    temperature_2m_min?: number[];
-    precipitation_probability_max?: number[];
-    shortwave_radiation_sum?: number[];
+    weather_code?: (number | null)[];
+    temperature_2m_max?: (number | null)[];
+    temperature_2m_min?: (number | null)[];
+    precipitation_probability_max?: (number | null)[];
+    shortwave_radiation_sum?: (number | null)[];
   };
 };
 
@@ -141,44 +112,18 @@ export default function SolarProductionCalculatorSection() {
     setError("");
 
     try {
-      const geocodingUrl = new URL("https://geocoding-api.open-meteo.com/v1/search");
-      geocodingUrl.search = new URLSearchParams({
-        name: searchTerm,
-        count: "1",
-        language: "en",
-        format: "json",
-      }).toString();
+      const response = await fetch(
+        "/api/solar-weather?location=" + encodeURIComponent(searchTerm),
+        { cache: "no-store" },
+      );
+      const forecast = (await response.json()) as WeatherApiResponse;
 
-      const geoResponse = await fetch(geocodingUrl.toString());
-      if (!geoResponse.ok) throw new Error("Location search is temporarily unavailable.");
-      const geoData = (await geoResponse.json()) as GeocodingResponse;
-      const place = geoData.results?.[0];
-
-      if (!place) {
-        throw new Error("We couldn't find that location. Try a nearby city or town.");
+      if (!response.ok) {
+        throw new Error(forecast.error || "The weather forecast could not be loaded.");
       }
 
-      const forecastUrl = new URL("https://api.open-meteo.com/v1/forecast");
-      forecastUrl.search = new URLSearchParams({
-        latitude: String(place.latitude),
-        longitude: String(place.longitude),
-        current: "temperature_2m,cloud_cover,weather_code",
-        daily:
-          "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,shortwave_radiation_sum",
-        forecast_days: "7",
-        timezone: "auto",
-      }).toString();
-
-      const forecastResponse = await fetch(forecastUrl.toString());
-      if (!forecastResponse.ok) throw new Error("The weather forecast could not be loaded.");
-      const forecast = (await forecastResponse.json()) as ForecastResponse;
       const daily = forecast.daily;
-
-      if (
-        !daily?.time ||
-        !daily.shortwave_radiation_sum ||
-        !forecast.current
-      ) {
+      if (!daily?.time || !daily.shortwave_radiation_sum || !forecast.current) {
         throw new Error("Solar radiation data is not available for this location right now.");
       }
 
@@ -196,10 +141,7 @@ export default function SolarProductionCalculatorSection() {
       });
 
       setWeather({
-        place:
-          [place.name, place.admin1, place.country]
-            .filter((part, index, values) => Boolean(part) && values.indexOf(part) === index)
-            .join(", "),
+        place: forecast.place || searchTerm,
         current: {
           temperature: forecast.current.temperature_2m ?? 0,
           cloudCover: forecast.current.cloud_cover ?? 0,
