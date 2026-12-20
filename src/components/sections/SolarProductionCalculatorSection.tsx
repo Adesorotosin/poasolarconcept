@@ -204,7 +204,7 @@ export default function SolarProductionCalculatorSection() {
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white shadow-[0_12px_36px_rgba(20,17,15,0.035)]">
+        <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white shadow-none">
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-5 lg:p-12">
               <div>
