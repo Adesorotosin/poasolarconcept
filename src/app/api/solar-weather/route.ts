@@ -1,32 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 
-type GeocodingResult = {
-  name: string;
-  country?: string;
-  admin1?: string;
-  latitude: number;
-  longitude: number;
+type VisualCrossingDay = {
+  datetime?: string;
+  tempmax?: number;
+  tempmin?: number;
+  precipprob?: number;
+  cloudcover?: number;
+  conditions?: string;
+  icon?: string;
+  solarenergy?: number;
 };
 
-type GeocodingResponse = {
-  results?: GeocodingResult[];
+type VisualCrossingResponse = {
+  resolvedAddress?: string;
+  currentConditions?: {
+    temp?: number;
+    cloudcover?: number;
+    conditions?: string;
+    icon?: string;
+  };
+  days?: VisualCrossingDay[];
 };
 
-type ForecastResponse = {
-  current?: {
-    temperature_2m?: number;
-    cloud_cover?: number;
-    weather_code?: number;
-  };
-  daily?: {
-    time?: string[];
-    weather_code?: number[];
-    temperature_2m_max?: number[];
-    temperature_2m_min?: number[];
-    precipitation_probability_max?: number[];
-    shortwave_radiation_sum?: number[];
-  };
-};
+function weatherCodeFromIcon(icon = ""): number {
+  if (icon.includes("thunder")) return 95;
+  if (icon.includes("rain") || icon.includes("showers")) return 61;
+  if (icon.includes("snow")) return 71;
+  if (icon.includes("fog")) return 45;
+  if (icon.includes("cloudy")) return 3;
+  if (icon.includes("partly")) return 2;
+  if (icon.includes("clear")) return 0;
+  return 2;
+}
 
 export async function GET(request: NextRequest) {
   const location = request.nextUrl.searchParams.get("location")?.trim();
@@ -38,118 +43,85 @@ export async function GET(request: NextRequest) {
     );
   }
 
-  const apiKey = process.env.OPEN_METEO_API_KEY;
-  const isDevelopment = process.env.NODE_ENV === "development";
+  try {
+    const url = new URL(
+      "https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/" +
+        encodeURIComponent(location),
+    );
+    url.search = new URLSearchParams({
+      unitGroup: "metric",
+      include: "current,days",
+      elements:
+        "datetime,tempmax,tempmin,precipprob,cloudcover,conditions,icon,solarenergy",
+      contentType: "json",
+      source: "llms",
+    }).toString();
 
-  // The public Open-Meteo endpoints are for evaluation and non-commercial use.
-  // Production requests must use the commercial customer endpoints and key.
-  if (!apiKey && !isDevelopment) {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      next: { revalidate: 1800 },
+    });
+
+    if (!response.ok) {
+      if (response.status === 429) {
+        return NextResponse.json(
+          { error: "The weather service is busy. Please try again in a little while." },
+          { status: 429 },
+        );
+      }
+
+      return NextResponse.json(
+        { error: "The weather forecast could not be loaded for that location. Please check the spelling and try again." },
+        { status: response.status === 400 ? 404 : 502 },
+      );
+    }
+
+    const data = (await response.json()) as VisualCrossingResponse;
+    const current = data.currentConditions;
+    const days = data.days?.slice(0, 7);
+
+    if (!current || !days?.length) {
+      return NextResponse.json(
+        { error: "Weather data is not available for this location right now." },
+        { status: 502 },
+      );
+    }
+
+    if (days.some((day) => typeof day.solarenergy !== "number")) {
+      return NextResponse.json(
+        { error: "Solar radiation estimates are not available for this location right now. Please try a nearby city." },
+        { status: 502 },
+      );
+    }
+
     return NextResponse.json(
       {
-        error:
-          "The weather service needs to be configured before it can be used. Please contact POA Solar Concept.",
-      },
-      { status: 503 },
-    );
-  }
-
-  const geocodingHost = apiKey
-    ? "https://customer-geocoding-api.open-meteo.com"
-    : "https://geocoding-api.open-meteo.com";
-  const forecastHost = apiKey
-    ? "https://customer-api.open-meteo.com"
-    : "https://api.open-meteo.com";
-
-  try {
-    const geocodingUrl = new URL("/v1/search", geocodingHost);
-    geocodingUrl.search = new URLSearchParams({
-      name: location,
-      count: "1",
-      language: "en",
-      format: "json",
-      ...(apiKey ? { apikey: apiKey } : {}),
-    }).toString();
-
-    const geocodingResponse = await fetch(geocodingUrl, {
-      cache: "no-store",
-    });
-
-    if (!geocodingResponse.ok) {
-      return NextResponse.json(
-        { error: "Location search is temporarily unavailable." },
-        { status: 502 },
-      );
-    }
-
-    const geocodingData =
-      (await geocodingResponse.json()) as GeocodingResponse;
-    const place = geocodingData.results?.[0];
-
-    if (!place) {
-      return NextResponse.json(
-        { error: "We couldn't find that location. Try a nearby city or town." },
-        { status: 404 },
-      );
-    }
-
-    const forecastUrl = new URL("/v1/forecast", forecastHost);
-    forecastUrl.search = new URLSearchParams({
-      latitude: String(place.latitude),
-      longitude: String(place.longitude),
-      current: "temperature_2m,cloud_cover,weather_code",
-      daily:
-        "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,shortwave_radiation_sum",
-      forecast_days: "7",
-      timezone: "auto",
-      ...(apiKey ? { apikey: apiKey } : {}),
-    }).toString();
-
-    const forecastResponse = await fetch(forecastUrl, {
-      cache: "no-store",
-    });
-
-    if (!forecastResponse.ok) {
-      return NextResponse.json(
-        { error: "The weather forecast could not be loaded." },
-        { status: 502 },
-      );
-    }
-
-    const forecast =
-      (await forecastResponse.json()) as ForecastResponse;
-
-    if (
-      !forecast.current ||
-      !forecast.daily?.time ||
-      !forecast.daily.shortwave_radiation_sum
-    ) {
-      return NextResponse.json(
-        {
-          error:
-            "Solar radiation data is not available for this location right now.",
+        place: data.resolvedAddress || location,
+        current: {
+          temperature_2m: current.temp ?? 0,
+          cloud_cover: current.cloudcover ?? 0,
+          weather_code: weatherCodeFromIcon(current.icon),
+          conditions: current.conditions || "Current conditions",
         },
-        { status: 502 },
-      );
-    }
-
-    const placeName = [place.name, place.admin1, place.country]
-      .filter(
-        (part, index, values) =>
-          Boolean(part) && values.indexOf(part) === index,
-      )
-      .join(", ");
-
-    return NextResponse.json({
-      place: placeName,
-      current: forecast.current,
-      daily: forecast.daily,
-    });
+        daily: {
+          time: days.map((day) => day.datetime || ""),
+          weather_code: days.map((day) => weatherCodeFromIcon(day.icon)),
+          temperature_2m_max: days.map((day) => day.tempmax ?? 0),
+          temperature_2m_min: days.map((day) => day.tempmin ?? 0),
+          precipitation_probability_max: days.map((day) => day.precipprob ?? 0),
+          // Visual Crossing solarenergy is daily solar energy in MJ/m².
+          shortwave_radiation_sum: days.map((day) => day.solarenergy as number),
+        },
+      },
+      {
+        headers: {
+          "Cache-Control": "public, s-maxage=1800, stale-while-revalidate=3600",
+        },
+      },
+    );
   } catch {
     return NextResponse.json(
-      {
-        error:
-          "Something went wrong while checking the forecast. Please try again.",
-      },
+      { error: "Something went wrong while checking the forecast. Please try again." },
       { status: 502 },
     );
   }
