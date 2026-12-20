@@ -69,7 +69,7 @@ function ProjectCard({
 
       {/* Bottom Floating Caption Pill */}
       <div className="relative z-10 flex h-full items-end p-4 sm:p-5">
-        <div className="flex w-full items-center justify-between gap-4 rounded-[18px] bg-[#F7F4EF] px-5 py-4 sm:px-6 sm:py-4.5 shadow-[0_6px_18px_rgba(0,0,0,0.09)] transition-transform duration-300 group-hover:-translate-y-0.5">
+        <div className="flex w-full items-center justify-between gap-4 rounded-[18px] bg-[#F7F4EF] px-5 py-4 sm:px-6 sm:py-4.5 shadow-none transition-transform duration-300 group-hover:-translate-y-0.5">
           <div>
             <p className="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#9E5634]">
               {project.category}
