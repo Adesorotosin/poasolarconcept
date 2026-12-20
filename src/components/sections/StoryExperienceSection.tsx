@@ -136,7 +136,6 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="story-transition story-transition--dark-light" />
 
       <section id="how-solar-works" className="story-scene story-scene--transformation relative overflow-hidden bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
         <div aria-hidden="true" className="pointer-events-none absolute -right-36 top-20 h-96 w-96 rounded-full bg-[#C86D44]/10 blur-3xl" />
@@ -231,7 +230,6 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="story-transition story-transition--light-dark" />
 
       <section id="solutions" className="story-scene story-scene--applications bg-[#17120F] py-24 text-[#F7F3EE] sm:py-32 lg:py-36">
         <div className="mx-auto max-w-7xl px-5 sm:px-7 lg:px-10">
@@ -278,7 +276,6 @@ export default function StoryExperienceSection() {
         </div>
       </section>
 
-      <div aria-hidden="true" className="story-transition story-transition--dark-light" />
 
       <section className="story-scene story-scene--approach bg-[#F2EDE6] py-24 text-[#17120F] sm:py-32 lg:py-36">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-7 lg:grid-cols-12 lg:gap-16 lg:px-10">
