@@ -35,7 +35,7 @@ function TestimonialCards({ duplicate = false }: { duplicate?: boolean }) {
       {testimonials.map((item) => (
         <article
           key={item.headline}
-          className="testimonial-marquee-card flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9 shadow-[0_8px_24px_rgba(20,17,15,0.02)] border border-[#EDE7DF] transition-transform duration-300 hover:-translate-y-1"
+          className="testimonial-marquee-card flex flex-col justify-between rounded-[24px] bg-white p-8 sm:p-9 shadow-none border border-[#EDE7DF] transition-transform duration-300 hover:-translate-y-1"
         >
           <div>
             <div className="flex items-start justify-between gap-4 mb-9">
