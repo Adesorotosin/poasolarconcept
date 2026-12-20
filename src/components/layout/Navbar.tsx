@@ -22,7 +22,7 @@ export default function Navbar() {
     <header className="fixed top-5 inset-x-0 z-50 px-4 sm:px-6 lg:px-10">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto max-w-7xl rounded-full bg-[#F5F3F0]/90 backdrop-blur-xl px-5 py-2.5 sm:px-7 sm:py-3 shadow-[0_12px_40px_rgba(0,0,0,0.45)] border border-white/60 transition-all"
+        className="mx-auto max-w-7xl rounded-full bg-[#F5F3F0]/90 backdrop-blur-xl px-5 py-2.5 sm:px-7 sm:py-3 shadow-none border border-white/60 transition-all"
       >
         <div className="flex items-center justify-between">
           {/* Brand Logo */}
@@ -60,7 +60,7 @@ export default function Navbar() {
           <div className="hidden md:flex items-center">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:bg-[#b55e37] active:scale-[0.98] transition-all group"
+              className="inline-flex items-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white shadow-none hover:bg-[#b55e37] active:scale-[0.98] transition-all group"
             >
               <span>Get a Quote</span>
               <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
