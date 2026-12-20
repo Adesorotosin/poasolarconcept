@@ -182,7 +182,7 @@ export default function StoryExperienceSection() {
                         {index < stages.length - 1 && (
                           <span aria-hidden="true" className="story-stage-connector hidden sm:block" />
                         )}
-                        <span className={`relative z-10 flex h-[76px] w-[76px] items-center justify-center rounded-full border transition-all duration-300 sm:h-[88px] sm:w-[88px] ${selected ? "border-[#A65A38] bg-[#17120F] text-[#F7F3EE] shadow-[0_12px_30px_rgba(23,18,15,0.2)]" : "border-[#CDBFB1] bg-[#F8F4EF] text-[#A65A38] group-hover:border-[#A65A38]"}`}>
+                        <span className={`relative z-10 flex h-[76px] w-[76px] items-center justify-center rounded-full border transition-all duration-300 sm:h-[88px] sm:w-[88px] ${selected ? "border-[#A65A38] bg-[#17120F] text-[#F7F3EE] shadow-none" : "border-[#CDBFB1] bg-[#F8F4EF] text-[#A65A38] group-hover:border-[#A65A38]"}`}>
                           <Icon className="h-7 w-7 stroke-[1.5] sm:h-8 sm:w-8" />
                         </span>
                         <span className={`mt-4 text-[9px] font-semibold uppercase tracking-[0.18em] ${selected ? "text-[#A65A38]" : "text-[#8C7C70]"}`}>{stage.label}</span>
