@@ -49,7 +49,7 @@ export default function EnquiryForm() {
     `What I need to power: ${form.details.trim()}`,
   ]
     .filter((line): line is string => typeof line === "string")
-    .join("\\n");
+    .join("\n");
 
   const guard = (e: { preventDefault: () => void }) => {
     if (!valid) {
