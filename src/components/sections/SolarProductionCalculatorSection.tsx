@@ -31,6 +31,7 @@ type WeatherResult = {
     temperature: number;
     cloudCover: number;
     code: number;
+    conditions: string;
   };
   days: WeatherDay[];
 };
@@ -42,6 +43,7 @@ type WeatherApiResponse = {
     temperature_2m?: number;
     cloud_cover?: number;
     weather_code?: number;
+    conditions?: string;
   };
   daily?: {
     time?: string[];
@@ -165,6 +167,7 @@ export default function SolarProductionCalculatorSection() {
           temperature: forecast.current.temperature_2m ?? 0,
           cloudCover: forecast.current.cloud_cover ?? 0,
           code: forecast.current.weather_code ?? 0,
+          conditions: forecast.current.conditions || weatherDescription(forecast.current.weather_code ?? 0),
         },
         days,
       });
@@ -331,7 +334,7 @@ export default function SolarProductionCalculatorSection() {
                         LOCAL SOLAR OUTLOOK
                       </p>
                       <h3 className="text-xl font-semibold text-white sm:text-2xl">{weather.place}</h3>
-                      <p className="mt-1 text-xs text-[#E5C9B8]/75">Current conditions · {weatherDescription(weather.current.code)}</p>
+                      <p className="mt-1 text-xs text-[#E5C9B8]/75">Current conditions · {weather.current.conditions}</p>
                     </div>
                     <div className="flex items-center gap-3 rounded-2xl border border-white/15 bg-white/5 px-4 py-3">
                       <Thermometer className="h-5 w-5 text-[#E8B18E]" />
@@ -449,7 +452,7 @@ export default function SolarProductionCalculatorSection() {
             </Link>
           </div>
           <div className="border-t border-[#E6DFD7] px-7 py-3 text-[10px] text-[#827970] sm:px-10">
-            Solar generation estimates calculated by POA Solar Concept using weather data from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">Open-Meteo</a>. Location data by <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">GeoNames</a> via Open-Meteo · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">CC BY 4.0</a>.
+            Solar weather data provided by <a href="https://www.visualcrossing.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">Visual Crossing Weather</a>. Solar generation figures are estimates based on forecast solar energy and an assumed 80% system performance ratio.
           </div>
         </div>
       </div>
