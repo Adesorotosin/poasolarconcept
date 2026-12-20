@@ -16,6 +16,25 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
+type WeatherDay = {
+  date: string;
+  code: number;
+  high: number;
+  low: number;
+  rainChance: number;
+  radiation: number;
+};
+
+type WeatherResult = {
+  place: string;
+  current: {
+    temperature: number;
+    cloudCover: number;
+    code: number;
+  };
+  days: WeatherDay[];
+};
+
 type WeatherApiResponse = {
   error?: string;
   place?: string;
@@ -357,7 +376,8 @@ export default function SolarProductionCalculatorSection() {
                           <div key={day.date} className="min-w-0 text-center">
                             <p className="mb-3 text-[10px] font-medium text-[#E5C9B8]/75">{formatDate(day.date)}</p>
                             <WeatherIcon className="mx-auto mb-2 h-4 w-4 text-[#F0C1A8]" />
-                            <p className="mb-1 text-[10px] font-semibold text-white">{Math.round(day.high)}°</p>
+                            <p className="mb-1 text-[10px] font-semibold text-white">{Math.round(day.high)}° / {Math.round(day.low)}°</p>
+                            <p className="mb-1 text-[8px] text-[#E5C9B8]/65">{Math.round(day.rainChance)}% rain</p>
                             <div className="mx-auto flex h-16 w-3 items-end overflow-hidden rounded-full bg-white/10">
                               <div
                                 className="w-full rounded-full bg-[#E8B18E]"
