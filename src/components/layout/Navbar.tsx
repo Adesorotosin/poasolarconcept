@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
@@ -18,92 +18,163 @@ export default function Navbar() {
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+
+    document.addEventListener("keydown", closeOnEscape);
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="fixed top-5 inset-x-0 z-50 px-4 sm:px-6 lg:px-10">
-      <nav
-        aria-label="Primary Navigation"
-        className="mx-auto max-w-7xl rounded-full bg-[#F5F3F0]/90 backdrop-blur-xl px-5 py-2.5 sm:px-7 sm:py-3 shadow-none border border-white/60 transition-all"
-      >
-        <div className="flex items-center justify-between">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <Image
-              src="/images/poa-solar-logo.png"
-              alt="POA Solar Concept"
-              width={64}
-              height={64}
-              priority
-              className="h-12 w-12 object-contain"
-            />
-          </Link>
-
-          {/* Desktop Links */}
-          <ul className="hidden md:flex items-center gap-8 lg:gap-10">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  aria-current={isActive(link.href) ? "page" : undefined}
-                  className={`text-sm font-medium transition-colors ${
-                    isActive(link.href)
-                      ? "text-[#C86D44]"
-                      : "text-[#1E1916]/85 hover:text-[#C86D44]"
-                  }`}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:flex items-center">
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white shadow-none hover:bg-[#b55e37] active:scale-[0.98] transition-all group"
-            >
-              <span>Get a Quote</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    <>
+      <header className="fixed top-3 inset-x-0 z-50 px-3 sm:top-5 sm:px-6 lg:px-10">
+        <nav
+          aria-label="Primary Navigation"
+          className="mx-auto max-w-7xl rounded-full border border-white/60 bg-[#F5F3F0]/95 px-4 py-2.5 backdrop-blur-xl sm:px-7 sm:py-3"
+        >
+          <div className="flex items-center justify-between">
+            <Link href="/" aria-label="POA Solar Concept home" className="flex items-center">
+              <Image
+                src="/images/poa-solar-logo.png"
+                alt="POA Solar Concept"
+                width={64}
+                height={64}
+                priority
+                className="h-10 w-10 object-contain sm:h-12 sm:w-12"
+              />
             </Link>
-          </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            aria-label="Toggle navigation menu"
-            className="md:hidden inline-flex items-center justify-center rounded-full p-2 text-[#16110E] hover:bg-black/5 transition-colors"
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
+            <ul className="hidden items-center gap-8 md:flex lg:gap-10">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    aria-current={isActive(link.href) ? "page" : undefined}
+                    className={`text-sm font-medium transition-colors ${
+                      isActive(link.href)
+                        ? "text-[#C86D44]"
+                        : "text-[#1E1916]/85 hover:text-[#C86D44]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
 
-        {/* Mobile Dropdown */}
-        {mobileOpen && (
-          <div id="mobile-menu" className="md:hidden mt-3 pt-3 pb-2 border-t border-black/10 flex flex-col gap-3">
-            {navLinks.map((link) => (
+            <div className="hidden items-center md:flex">
               <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                className="px-2 py-1.5 text-sm font-medium text-[#1E1916] hover:text-[#C86D44] transition-colors"
+                href="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#b55e37]"
               >
-                {link.label}
+                <span>Get a Quote</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
-            ))}
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#C86D44] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#b55e37] transition-colors"
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+              aria-label="Open navigation menu"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#16110E] transition-colors hover:bg-black/5 md:hidden"
             >
-              <span>Get a Quote</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </Link>
+              <Menu className="h-5 w-5" />
+            </button>
           </div>
-        )}
-      </nav>
-    </header>
+        </nav>
+      </header>
+
+      {mobileOpen && (
+        <div
+          id="mobile-menu"
+          className="fixed inset-0 z-[60] flex min-h-[100svh] flex-col bg-[#F5F3F0] text-[#17120F] md:hidden"
+        >
+          <div className="flex items-center justify-between border-b border-[#211912]/10 px-5 py-4">
+            <Link
+              href="/"
+              aria-label="POA Solar Concept home"
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center"
+            >
+              <Image
+                src="/images/poa-solar-logo.png"
+                alt="POA Solar Concept"
+                width={64}
+                height={64}
+                className="h-11 w-11 object-contain"
+              />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen(false)}
+              aria-label="Close navigation menu"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#211912]/15 text-[#17120F] transition-colors hover:bg-[#EAE3DC]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          </div>
+
+          <div className="flex flex-1 flex-col justify-between px-6 pb-8 pt-10 sm:px-10 sm:pt-14">
+            <div>
+              <p className="mb-7 text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9E5634]">
+                Explore POA Solar Concept
+              </p>
+              <nav aria-label="Mobile Navigation">
+                <ul className="space-y-1">
+                  {navLinks.map((link, index) => (
+                    <li key={link.label}>
+                      <Link
+                        href={link.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        className={`flex items-center justify-between border-b border-[#211912]/10 py-4 text-[clamp(2rem,8vw,3.25rem)] font-medium leading-none tracking-[-0.055em] transition-colors ${
+                          isActive(link.href)
+                            ? "text-[#C86D44]"
+                            : "text-[#211912] hover:text-[#C86D44]"
+                        }`}
+                      >
+                        <span>{link.label}</span>
+                        <span className="text-sm font-normal tracking-normal text-[#A59A91]">
+                          0{index + 1}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+
+            <div className="pt-10">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="group flex w-full items-center justify-between rounded-full bg-[#C86D44] px-6 py-4 text-base font-medium text-white transition-colors hover:bg-[#b55e37]"
+              >
+                <span>Get a Quote</span>
+                <ArrowUpRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </Link>
+              <p className="mt-5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#8D8279]">
+                Designed for life. Built to last.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
