@@ -146,16 +146,6 @@ export default function ProjectsSection() {
           </div>
         </div>
 
-        {/* Bottom Micro-Bar */}
-        <div className="mt-8 pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-[#8C847E]">
-          <span className="normal-case tracking-normal text-xs text-[#8C847E]">
-            Representative installation imagery. Replace with completed POA
-            projects.
-          </span>
-          <span className="font-medium tracking-[0.2em] text-[#7D756F]">
-            DESIGNED FOR LIFE. BUILT TO LAST.
-          </span>
-        </div>
       </div>
     </section>
   );
