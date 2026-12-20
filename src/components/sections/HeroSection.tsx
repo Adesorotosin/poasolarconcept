@@ -42,7 +42,7 @@ export default function HeroSection() {
               <div className="flex shrink-0 flex-wrap items-center gap-3">
                 <Link
                   href="/contact"
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#C86D44] px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_36px_rgba(200,109,68,0.28)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#D47D54]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#C86D44] px-6 py-4 text-sm font-semibold text-white shadow-none transition-all duration-300 hover:-translate-y-1 hover:bg-[#D47D54]"
                 >
                   Plan your solar solution
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
