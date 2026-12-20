@@ -25,7 +25,6 @@ export default function ProjectsPage() {
               <div className="p-6 sm:p-8"><p className="text-[10px] font-semibold tracking-[0.2em] text-[#9E5634]">{project.category}</p><h2 className="mt-2 text-2xl font-semibold tracking-tight">{project.title}</h2><p className="mt-3 max-w-xl text-sm leading-relaxed text-[#5C5652]">{project.text}</p><Link href="/contact" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-[#9E5634] hover:text-[#6F3C25]">Discuss a similar project <ArrowUpRight className="h-4 w-4" /></Link></div>
             </article>)}
           </div>
-          <p className="mt-8 text-xs leading-relaxed text-[#817870]">Portfolio note: these visuals illustrate project categories only. Verified project photography, locations, system specifications and customer permissions should be added before presenting any work as a completed POA installation.</p>
         </div>
       </section>
       <PageCTA title="Have a property in mind?" description="Tell us about the space and the loads you want to support. We can help you plan the right questions for a solar assessment." />
