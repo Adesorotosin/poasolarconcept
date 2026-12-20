@@ -441,18 +441,12 @@ export default function SolarProductionCalculatorSection() {
             </div>
           </div>
           <div className="flex flex-col gap-3 border-t border-[#E6DFD7] bg-[#FCFAF8] px-7 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-            <p className="max-w-3xl text-[10px] leading-relaxed text-[#827970]">
-              *The 30-day figure extends the next seven-day average; it is not a seasonal forecast. Estimates use forecast global horizontal solar radiation and an assumed 80% system performance ratio. Actual output varies with panel tilt, orientation, shading, temperature, dust, inverter and installation quality. Energy value is not a guaranteed bill saving.
-            </p>
             <Link
               href="/contact"
               className="inline-flex shrink-0 items-center gap-2 text-xs font-semibold text-[#9B512F] transition hover:text-[#71371F]"
             >
               Discuss your system <ArrowUpRight className="h-4 w-4" />
             </Link>
-          </div>
-          <div className="border-t border-[#E6DFD7] px-7 py-3 text-[10px] text-[#827970] sm:px-10">
-            Solar weather data provided by <a href="https://www.visualcrossing.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">Visual Crossing Weather</a>. Solar generation figures are estimates based on forecast solar energy and an assumed 80% system performance ratio.
           </div>
         </div>
       </div>
