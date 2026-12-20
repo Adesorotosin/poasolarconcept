@@ -449,7 +449,7 @@ export default function SolarProductionCalculatorSection() {
             </Link>
           </div>
           <div className="border-t border-[#E6DFD7] px-7 py-3 text-[10px] text-[#827970] sm:px-10">
-            Weather and solar radiation data by Open-Meteo · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">Data source and attribution</a>
+            Solar generation estimates calculated by POA Solar Concept using weather data from <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">Open-Meteo</a>. Location data by <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">GeoNames</a> via Open-Meteo · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className="underline underline-offset-2 hover:text-[#9B512F]">CC BY 4.0</a>.
           </div>
         </div>
       </div>
