@@ -31,7 +31,6 @@ type WeatherDay = {
   low: number;
   rainChance: number;
   radiation: number;
-  energy: number;
 };
 
 type WeatherResult = {
@@ -112,7 +111,10 @@ export default function SolarProductionCalculatorSection() {
 
   const systemCapacity = (panelCount * panelWattage) / 1000;
   const weeklyProduction = weather
-    ? weather.days.reduce((total, day) => total + day.energy, 0)
+    ? weather.days.reduce(
+        (total, day) => total + day.radiation * systemCapacity * PERFORMANCE_RATIO,
+        0,
+      )
     : 0;
   const averageDailyProduction =
     weather && weather.days.length > 0
@@ -121,7 +123,10 @@ export default function SolarProductionCalculatorSection() {
   const monthlyProjection = averageDailyProduction * 30;
   const estimatedMonthlyValue = monthlyProjection * tariff;
   const highestDailyProduction = weather
-    ? Math.max(...weather.days.map((day) => day.energy), 0)
+    ? Math.max(
+        ...weather.days.map((day) => day.radiation * systemCapacity * PERFORMANCE_RATIO),
+        0,
+      )
     : 0;
 
   async function loadForecast(event?: FormEvent<HTMLFormElement>) {
@@ -187,7 +192,6 @@ export default function SolarProductionCalculatorSection() {
           low: daily.temperature_2m_min?.[index] ?? 0,
           rainChance: daily.precipitation_probability_max?.[index] ?? 0,
           radiation: radiationKwh,
-          energy: radiationKwh * systemCapacity * PERFORMANCE_RATIO,
         };
       });
 
@@ -403,8 +407,9 @@ export default function SolarProductionCalculatorSection() {
                     <div className="grid grid-cols-7 gap-2">
                       {weather.days.map((day) => {
                         const WeatherIcon = getWeatherIcon(day.code);
+                        const dailyEnergy = day.radiation * systemCapacity * PERFORMANCE_RATIO;
                         const barHeight = highestDailyProduction > 0
-                          ? Math.max(8, (day.energy / highestDailyProduction) * 100)
+                          ? Math.max(8, (dailyEnergy / highestDailyProduction) * 100)
                           : 8;
                         return (
                           <div key={day.date} className="min-w-0 text-center">
@@ -415,10 +420,10 @@ export default function SolarProductionCalculatorSection() {
                               <div
                                 className="w-full rounded-full bg-[#E8B18E]"
                                 style={{ height: barHeight + "%" }}
-                                title={formatNumber(day.energy) + " kWh estimated"}
+                                title={formatNumber(dailyEnergy) + " kWh estimated"}
                               />
                             </div>
-                            <p className="mt-2 text-[10px] font-semibold text-white">{formatNumber(day.energy)} </p>
+                            <p className="mt-2 text-[10px] font-semibold text-white">{formatNumber(dailyEnergy)} </p>
                             <p className="text-[9px] text-[#E5C9B8]/65">kWh</p>
                           </div>
                         );
