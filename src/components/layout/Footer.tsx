@@ -23,7 +23,7 @@ export default function Footer() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
         {/* Top Light Pill Banner */}
-        <div className="rounded-[26px] bg-[#EEEDEB] px-6 py-7 sm:px-10 sm:py-8 text-[#14110F] shadow-[0_16px_40px_rgba(0,0,0,0.35)]">
+        <div className="rounded-[26px] bg-[#EEEDEB] px-6 py-7 sm:px-10 sm:py-8 text-[#14110F] shadow-none">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             {/* Brand Lockup */}
             <Link href="/" className="inline-flex items-center shrink-0 group">
