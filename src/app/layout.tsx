@@ -9,6 +9,11 @@ export const metadata: Metadata = {
     template: "%s | POA Solar Concept",
   },
   description: "Solar installation, equipment and support for homes and businesses. Explore practical solar solutions with POA Solar Concept.",
+  icons: {
+    icon: "/images/poa-solar-logo.png",
+    shortcut: "/images/poa-solar-logo.png",
+    apple: "/images/poa-solar-logo.png",
+  },
   openGraph: {
     title: "POA Solar Concept | Unlimited Power Supply",
     description: "Smart solar for homes and businesses across Nigeria.",
