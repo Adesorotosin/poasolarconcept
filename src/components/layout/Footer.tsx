@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Facebook, Instagram } from "lucide-react";
 
 const exploreLinks = [
   { label: "Services", href: "/services" },
@@ -61,6 +61,22 @@ export default function Footer() {
               Solar installation, equipment and care for homes and businesses
               across Nigeria.
             </p>
+            <div className="mt-6 flex items-center gap-3" aria-label="Social media">
+              <span
+                aria-label="Instagram profile link coming soon"
+                title="Instagram link coming soon"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#C8C0B9]"
+              >
+                <Instagram className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+              <span
+                aria-label="Facebook page link coming soon"
+                title="Facebook link coming soon"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-[#C8C0B9]"
+              >
+                <Facebook className="h-[18px] w-[18px]" aria-hidden="true" />
+              </span>
+            </div>
           </div>
 
           {/* Column 2: Explore */}
