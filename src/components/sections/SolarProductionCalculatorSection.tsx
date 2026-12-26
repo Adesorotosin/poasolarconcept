@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import WeatherForecastPanel from "./WeatherForecastPanel";
+import SolarSystemRecommendation from "./SolarSystemRecommendation";
 
 type Appliance = {
   id: string;
@@ -402,6 +403,14 @@ export default function SolarProductionCalculatorSection() {
                 </p>
               </aside>
             </div>
+            <SolarSystemRecommendation
+              inverterKva={totals.inverterKva}
+              batteryKwh={totals.batteryKwh}
+              panelKw={totals.panelKw}
+              panelCount={totals.panelCount}
+              dailyEnergy={totals.dailyEnergy}
+              backupEnergy={totals.backupEnergy}
+            />
           </div>
         ) : <WeatherForecastPanel />}
 
