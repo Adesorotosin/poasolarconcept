@@ -49,6 +49,17 @@ export default function SolarSystemRecommendation({
   const hasPricedProducts = solarProductCatalogue.some(
     (product) => typeof product.priceNgn === "number" && product.priceNgn > 0,
   );
+  const quoteMessage = [
+    "Hello POA Solar Concept, please prepare a verified product-matched quotation for my solar estimate.",
+    `Building type: ${buildingTypes.find((item) => item.value === buildingType)?.label ?? buildingType}`,
+    `Indicative inverter: ${inverterKva.toFixed(1)} kVA`,
+    `Indicative battery: ${batteryKwh.toFixed(1)} kWh`,
+    `Indicative solar array: ${panelKw.toFixed(2)} kWp`,
+    `Panel guide: ${panelCount} × 550W`,
+    `Daily energy: ${dailyEnergy.toFixed(2)} kWh`,
+    `Backup energy: ${backupEnergy.toFixed(2)} kWh`,
+    "Please verify product compatibility, equipment prices, accessories and installation after reviewing the site requirements.",
+  ].join("\\n");
 
   return (
     <section id="system-recommendation" className="border-t border-[#E9E1DA] bg-[#FCFAF8] p-6 sm:p-9 lg:p-11">
@@ -148,6 +159,9 @@ export default function SolarSystemRecommendation({
           <p className="mt-4 rounded-xl bg-[#F8F5F1] p-3 text-[10px] leading-relaxed text-[#81766E]">
             Building type is captured for the quotation request. Installation and accessory costs will only be calculated after POA confirms cable runs, roof structure, mounting, protection devices, earthing, location and site conditions.
           </p>
+          <a href={`https://wa.me/2348029579538?text=${encodeURIComponent(quoteMessage)}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex w-full items-center justify-center rounded-full bg-[#C86D44] px-5 py-3.5 text-xs font-semibold text-white transition hover:bg-[#AD5935]">
+            Request verified POA quotation
+          </a>
           <div className="mt-5 rounded-xl bg-[#744126] p-4 text-white">
             <p className="text-[10px] uppercase tracking-[0.15em] text-[#E5C9B8]">Estimated equipment total</p>
             <p className="mt-2 text-xl font-semibold">{hasPricedProducts ? "Catalogue pricing pending matching" : "Awaiting verified prices"}</p>
