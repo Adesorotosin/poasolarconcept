@@ -30,7 +30,7 @@ const applianceCatalog: Appliance[] = [
   { id: "fan", name: "Fan", watts: 65, quantity: 2, hours: 8, backupHours: 8, backup: true },
   { id: "bulb", name: "Bulbs", watts: 10, quantity: 6, hours: 6, backupHours: 6, backup: true },
   { id: "water-heater", name: "Water heater", watts: 2500, quantity: 0, hours: 1, backupHours: 1, backup: false },
-  { id: "refrigerator", name: "Refrigerator", watts: 250, quantity: 1, hours: 10, backupHours: 10, backup: true },
+  { id: "refrigerator", name: "Refrigerator", watts: 250, quantity: 1, hours: 10, backupHours: 8, backup: true },
   { id: "washing-machine", name: "Washing machine", watts: 500, quantity: 0, hours: 1, backupHours: 1, backup: false },
   { id: "television", name: "Television", watts: 150, quantity: 1, hours: 5, backupHours: 5, backup: true },
   { id: "air-conditioner", name: "Air conditioner", watts: 1200, quantity: 0, hours: 6, backupHours: 6, backup: false },
@@ -70,7 +70,7 @@ export default function SolarProductionCalculatorSection() {
   const totals = useMemo(() => {
     const active = appliances.filter((item) => item.quantity > 0);
     const backup = active.filter((item) => item.backup);
-    const backupAppliances = backup.length ? backup : active;
+    const backupAppliances = backup;
     const backupLoad = backupAppliances.reduce(
       (sum, item) => sum + item.watts * item.quantity,
       0,
@@ -149,6 +149,7 @@ export default function SolarProductionCalculatorSection() {
         watts: Math.min(20000, watts),
         quantity: 1,
         hours: 2,
+        backupHours: 2,
         backup: true,
         custom: true,
       },
@@ -281,7 +282,7 @@ export default function SolarProductionCalculatorSection() {
                   <h3 className="mb-5 text-xl font-semibold">2. Power requirements</h3>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <label className="text-xs font-semibold text-[#514943]">Backup hours
-                      <select value={backupHours} onChange={(event) => setBackupHours(Number(event.target.value))} className={inputClass}>
+                      <select value={backupHours} onChange={(event) => { const nextHours = Number(event.target.value); setBackupHours(nextHours); setAppliances((current) => current.map((item) => ({ ...item, backupHours: Math.min(item.backupHours, nextHours) }))); }} className={inputClass}>
                         {[2, 4, 6, 8, 10, 12, 16, 20, 24].map((hours) => <option key={hours} value={hours}>{hours} hours</option>)}
                       </select>
                     </label>
