@@ -33,6 +33,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "inverter",
     brand: "itel Energy",
     model: "IPV-3K24UPRO · 3kW / 24V Hybrid Inverter",
+    imageUrl: "https://i0.wp.com/itelsolar.ng/wp-content/uploads/2026/12/itel-3kW-Hybrid-Solar-Inverter-%E2%80%93-24V-Pure-Sine-Wave-Powers-ACs-TVs-Fridge-1.jpg",
     productUrl: "https://itelsolar.ng/product/itel-3kw-24v-hybrid-solar-inverter-pro-ip54-4500w-mppt-pv-input-ipv-3k24upro/",
     specifications: {
       inverterKva: 3,
@@ -46,6 +47,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "battery",
     brand: "itel Energy",
     model: "IPW-25100 · 2.56kWh / 25.6V LiFePO₄ Battery",
+    imageUrl: "https://i0.wp.com/itelsolar.ng/wp-content/uploads/2026/12/itel-2.56kWh-Lithium-Battery-Wall-Mounted-Backup-for-Homes-Shops-25.6V-LiFePO4-2-1.jpg",
     productUrl: "https://itelsolar.ng/product/itel-2-56kwh-25-6v-100ah-lithium-solar-battery-24v-6000-cycles-ipw-25100/",
     specifications: {
       batteryKwh: 2.56,
@@ -58,6 +60,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51100A · 5.12kWh / 51.2V LiFePO₄ Battery",
+    imageUrl: "https://i0.wp.com/itelsolar.ng/wp-content/uploads/2026/12/itel-5.12kWh-Lithium-Battery-%E2%80%93-Long-Backup-for-Homes-Clinics-Offices-48V-LiFePO4-2.jpg",
     productUrl: "https://itelsolar.ng/product/itel-5-12kwh-48v-100ah-lithium-solar-battery-51-2v-6000-cycles-ipl-51100a/",
     specifications: {
       batteryKwh: 5.12,
