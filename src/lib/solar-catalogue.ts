@@ -73,7 +73,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51200H · 10.24kWh / 51.2V LiFePO₄ Battery",
-    imageUrl: "https://mtdhekhbapszijzbebfi.supabase.co/storage/v1/object/public/updated%20products/c.jpeg",
+    imageUrl: "https://www.solaris.bio/cdn/shop/files/batterielithiumipl14kWhitel.png?v=1760348601",
     productUrl: "https://itelsolar.ng/product/itel-10-24kwh-48v-200ah-lithium-solar-battery-51-2v-6000-cycles-ipl-51200h/",
     specifications: {
       batteryKwh: 10.24,
