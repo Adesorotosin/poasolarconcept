@@ -19,10 +19,9 @@ export type SolarProduct = {
 };
 
 /**
- * Selected itel Energy models referenced from publicly accessible product listings.
- * These are catalogue references only, not confirmation of POA stock, supplier
- * relationship, current selling prices, or warranty terms. Keep POA prices empty
- * until POA confirms its own current prices and availability.
+ * Selected itel Energy models and indicative public retail prices transcribed from itelsolar.ng listings on 26 December 2026.
+ * These are reference prices, not POA-confirmed selling prices, stock, supplier
+ * relationship, or warranty terms. Verify prices and availability before quoting.
  *
  * Electrical compatibility and final quantities must be checked against the
  * exact supplied model/revision datasheets by POA's technical team.
@@ -30,6 +29,7 @@ export type SolarProduct = {
 export const solarProductCatalogue: SolarProduct[] = [
   {
     id: "itel-ipv-3k24upro",
+    priceNgn: 341000,
     category: "inverter",
     brand: "itel Energy",
     model: "IPV-3K24UPRO · 3kW / 24V Hybrid Inverter",
@@ -44,6 +44,7 @@ export const solarProductCatalogue: SolarProduct[] = [
   },
   {
     id: "itel-ipw-25100",
+    priceNgn: 623700,
     category: "battery",
     brand: "itel Energy",
     model: "IPW-25100 · 2.56kWh / 25.6V LiFePO₄ Battery",
@@ -57,6 +58,7 @@ export const solarProductCatalogue: SolarProduct[] = [
   },
   {
     id: "itel-ipl-51100a",
+    priceNgn: 1030920,
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51100A · 5.12kWh / 51.2V LiFePO₄ Battery",
@@ -70,6 +72,7 @@ export const solarProductCatalogue: SolarProduct[] = [
   },
   {
     id: "itel-ipl-51200h",
+    priceNgn: 1970100,
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51200H · 10.24kWh / 51.2V LiFePO₄ Battery",
@@ -83,6 +86,7 @@ export const solarProductCatalogue: SolarProduct[] = [
   },
   {
     id: "itel-isp-430w-t18d",
+    priceNgn: 160000,
     category: "panel",
     brand: "itel Energy",
     model: "ISP-430W-T18D · 430W Solar Panel",
@@ -94,6 +98,7 @@ export const solarProductCatalogue: SolarProduct[] = [
   },
   {
     id: "itel-isp-620w",
+    priceNgn: 190000,
     category: "panel",
     brand: "itel Energy",
     model: "ISP-620W · 620W N-Type Bifacial Solar Panel",
