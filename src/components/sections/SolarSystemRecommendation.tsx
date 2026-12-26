@@ -68,7 +68,7 @@ export default function SolarSystemRecommendation({
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9B512F]">NEXT: BUILD YOUR SYSTEM</p>
           <h3 className="mt-3 text-2xl font-semibold tracking-tight text-[#211914] sm:text-3xl">Your system recommendation</h3>
           <p className="mt-2 text-sm leading-relaxed text-[#746A62]">
-            Review the calculated capacity, then match it against POA’s verified multi-brand product catalogue and installation requirements.
+            Explore selected itel Energy inverters, lithium batteries and solar panels. POA availability, final compatibility and selling prices must be confirmed before quotation.
           </p>
         </div>
         <button
@@ -98,7 +98,7 @@ export default function SolarSystemRecommendation({
         <div className="rounded-2xl border border-[#E8DED5] bg-white p-5 sm:p-6">
           <div className="flex items-center gap-2">
             <PackageSearch className="h-5 w-5 text-[#A65A35]" />
-            <h4 className="text-base font-semibold text-[#342820]">POA product matches</h4>
+            <h4 className="text-base font-semibold text-[#342820]">itel Energy product range</h4>
           </div>
           {solarProductCatalogue.length === 0 ? (
             <div className="mt-5 rounded-xl bg-[#F8F5F1] p-5">
@@ -165,7 +165,7 @@ export default function SolarSystemRecommendation({
           <div className="mt-5 rounded-xl bg-[#744126] p-4 text-white">
             <p className="text-[10px] uppercase tracking-[0.15em] text-[#E5C9B8]">Estimated equipment total</p>
             <p className="mt-2 text-xl font-semibold">{hasPricedProducts ? "Catalogue pricing pending matching" : "Awaiting verified prices"}</p>
-            <p className="mt-2 text-[10px] leading-relaxed text-[#E5C9B8]/75">A total will appear when suitable products and confirmed prices are available. No placeholder prices are used.</p>
+            <p className="mt-2 text-[10px] leading-relaxed text-[#E5C9B8]/75">A total will appear when POA confirms compatible products, quantities and current selling prices. No placeholder prices are used.</p>
           </div>
         </div>
       </div>
