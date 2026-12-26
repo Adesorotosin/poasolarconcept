@@ -77,7 +77,8 @@ export default function EnquiryForm() {
     : "";
 
   const nameInvalid = showErrors && form.name.trim().length <= 1;
-  const phoneInvalid = showErrors && form.phone.trim().length < 7;\n  const detailsInvalid = showErrors && form.details.trim().length <= 4;
+  const phoneInvalid = showErrors && form.phone.trim().length < 7;
+  const detailsInvalid = showErrors && form.details.trim().length <= 4;
 
   return (
     <div id="project-enquiry" className="rounded-[24px] border border-[#E3DAD0] bg-[#F7F3EE] p-6 sm:p-8">
