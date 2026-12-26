@@ -58,6 +58,7 @@ const number = (value: number, digits = 1) =>
 
 export default function SolarProductionCalculatorSection() {
   const [tab, setTab] = useState<"calculator" | "weather">("calculator");
+  const [currentStep, setCurrentStep] = useState<1 | 2 | 3>(1);
   const [appliances, setAppliances] = useState<Appliance[]>(applianceCatalog);
   const [backupHours, setBackupHours] = useState(8);
   const [sunHours, setSunHours] = useState(4.5);
@@ -220,6 +221,8 @@ export default function SolarProductionCalculatorSection() {
           <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white">
             <div className="grid lg:grid-cols-12">
               <div className="p-6 sm:p-9 lg:col-span-7 lg:p-11">
+                {currentStep === 1 ? (
+                  <div>
                 <div className="mb-7 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#F4E9E1] text-[#A65A35]">
@@ -278,7 +281,11 @@ export default function SolarProductionCalculatorSection() {
                     </button>
                   </div>
                 </form>
+                  </div>
+                ) : null}
 
+                {currentStep === 2 ? (
+                  <div>
                 <div className="mt-8 border-t border-[#EEE8E2] pt-7">
                   <h3 className="mb-5 text-xl font-semibold">2. Power requirements</h3>
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -356,6 +363,30 @@ export default function SolarProductionCalculatorSection() {
                       </div>
                     ) : null}
                   </div>
+                </div>
+                  </div>
+                ) : null}
+
+                {currentStep === 3 ? (
+                  <div className="rounded-2xl border border-[#E8DED5] bg-[#FCFAF8] p-6 sm:p-8">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#9B512F]">YOUR CONFIGURATION</p>
+                    <h3 className="mt-3 text-2xl font-semibold text-[#211914]">Your energy profile is ready.</h3>
+                    <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#746A62]">Review the live system estimate, then explore the itel Energy catalogue and send your requirements to POA for technical verification.</p>
+                    <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                      <div className="rounded-xl bg-white p-4"><p className="text-[10px] text-[#857970]">Appliance types selected</p><p className="mt-1 text-2xl font-semibold text-[#342820]">{totals.activeCount}</p></div>
+                      <div className="rounded-xl bg-white p-4"><p className="text-[10px] text-[#857970]">Appliances on backup</p><p className="mt-1 text-2xl font-semibold text-[#342820]">{selected.filter((item) => item.backup).length}</p></div>
+                    </div>
+                    <p className="mt-5 text-xs leading-relaxed text-[#81766E]">Your estimate is indicative. POA will verify appliance starting currents, inverter and battery limits, panel configuration and site conditions before recommending a final system.</p>
+                  </div>
+                ) : null}
+
+                <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#EEE8E2] pt-6 sm:flex-row sm:items-center sm:justify-between">
+                  <button type="button" onClick={() => setCurrentStep((step) => Math.max(1, step - 1) as 1 | 2 | 3)} disabled={currentStep === 1} className="rounded-full border border-[#DCCFC4] px-5 py-3 text-xs font-semibold text-[#744126] transition hover:bg-[#FCFAF8] disabled:invisible">Back</button>
+                  {currentStep < 3 ? (
+                    <button type="button" onClick={() => setCurrentStep((step) => Math.min(3, step + 1) as 1 | 2 | 3)} disabled={currentStep === 1 && selected.length === 0} className="rounded-full bg-[#B55E37] px-6 py-3.5 text-xs font-semibold text-white transition hover:bg-[#9E4F2C] disabled:cursor-not-allowed disabled:opacity-40">{currentStep === 1 ? "Continue to backup requirements" : "View my system recommendation"} <ArrowUpRight className="ml-2 inline h-4 w-4" /></button>
+                  ) : (
+                    <button type="button" onClick={() => setCurrentStep(1)} className="rounded-full bg-[#B55E37] px-6 py-3.5 text-xs font-semibold text-white transition hover:bg-[#9E4F2C]">Edit appliance selection</button>
+                  )}
                 </div>
               </div>
 
