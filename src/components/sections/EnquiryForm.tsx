@@ -97,7 +97,8 @@ export default function EnquiryForm() {
         </div>
         <div>
           <label htmlFor="enq-phone" className="mb-2 block text-xs font-semibold text-[#514943]">Your phone number <span className="text-[#B55E37]">*</span></label>
-          <input id="enq-phone" type="tel" className={fieldClass} value={form.phone} onChange={update("phone")} autoComplete="tel" required aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? "enq-phone-error" : undefined} placeholder="+234…" />\n          {phoneInvalid && <p id="enq-phone-error" className="mt-1.5 text-xs text-[#B3401F]">Please enter a valid contact number.</p>}
+          <input id="enq-phone" type="tel" className={fieldClass} value={form.phone} onChange={update("phone")} autoComplete="tel" required aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? "enq-phone-error" : undefined} placeholder="+234…" />
+          {phoneInvalid && <p id="enq-phone-error" className="mt-1.5 text-xs text-[#B3401F]">Please enter a valid contact number.</p>}
         </div>
         <div>
           <label htmlFor="enq-property" className="mb-2 block text-xs font-semibold text-[#514943]">What type of property?</label>
