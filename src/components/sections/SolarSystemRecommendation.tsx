@@ -131,7 +131,6 @@ export default function SolarSystemRecommendation({
                     <p className="mt-1 text-xs text-[#766C64]">
                       {typeof product.priceNgn === "number" && product.priceNgn > 0 ? money(product.priceNgn) : "Price on request"}
                     </p>
-                    {product.productUrl ? <a href={product.productUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs font-semibold text-[#9B512F] underline">Product details</a> : null}
                   </div>
                 </article>
               ))}
