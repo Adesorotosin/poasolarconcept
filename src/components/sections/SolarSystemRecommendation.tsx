@@ -59,7 +59,7 @@ export default function SolarSystemRecommendation({
     `Daily energy: ${dailyEnergy.toFixed(2)} kWh`,
     `Backup energy: ${backupEnergy.toFixed(2)} kWh`,
     "Please verify product compatibility, equipment prices, accessories and installation after reviewing the site requirements.",
-  ].join("\\n");
+  ].join("\n");
 
   return (
     <section id="system-recommendation" className="border-t border-[#E9E1DA] bg-[#FCFAF8] p-6 sm:p-9 lg:p-11">
