@@ -73,6 +73,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51200H · 10.24kWh / 51.2V LiFePO₄ Battery",
+    imageUrl: "https://mtdhekhbapszijzbebfi.supabase.co/storage/v1/object/public/updated%20products/c.jpeg",
     productUrl: "https://itelsolar.ng/product/itel-10-24kwh-48v-200ah-lithium-solar-battery-51-2v-6000-cycles-ipl-51200h/",
     specifications: {
       batteryKwh: 10.24,
@@ -85,6 +86,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "panel",
     brand: "itel Energy",
     model: "ISP-430W-T18D · 430W Solar Panel",
+    imageUrl: "https://lumitechperu.com/api/scrooge/file/FL-3D8233DA?v=-1",
     productUrl: "https://itelsolar.ng/product/itel-430w-high-efficiency-solar-panel-22-02-module-efficiency-isp-430w-t18d/",
     specifications: {
       panelWatts: 430,
@@ -95,6 +97,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "panel",
     brand: "itel Energy",
     model: "ISP-620W · 620W N-Type Bifacial Solar Panel",
+    imageUrl: "https://lumitechperu.com/api/scrooge/file/FL-3D8233DA?v=-1",
     productUrl: "https://itelsolar.ng/product/itel-620w-solar-panel-n-type-mono-cells-bifacial/",
     specifications: {
       panelWatts: 620,
