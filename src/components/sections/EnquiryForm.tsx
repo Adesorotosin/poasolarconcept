@@ -35,7 +35,7 @@ export default function EnquiryForm() {
     (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
       setForm((prev) => ({ ...prev, [key]: e.target.value }));
 
-  const valid = form.name.trim().length > 1 && form.details.trim().length > 4;
+  const valid = form.name.trim().length > 1 && form.phone.trim().length >= 7 && form.details.trim().length > 4;
 
   const message = [
     "Hello POA Solar Concept, I'd like to discuss a solar solution.",
@@ -77,7 +77,7 @@ export default function EnquiryForm() {
     : "";
 
   const nameInvalid = showErrors && form.name.trim().length <= 1;
-  const detailsInvalid = showErrors && form.details.trim().length <= 4;
+  const phoneInvalid = showErrors && form.phone.trim().length < 7;\n  const detailsInvalid = showErrors && form.details.trim().length <= 4;
 
   return (
     <div id="project-enquiry" className="rounded-[24px] border border-[#E3DAD0] bg-[#F7F3EE] p-6 sm:p-8">
@@ -95,8 +95,8 @@ export default function EnquiryForm() {
           {nameInvalid && <p id="enq-name-error" className="mt-1.5 text-xs text-[#B3401F]">Please enter your name.</p>}
         </div>
         <div>
-          <label htmlFor="enq-phone" className="mb-2 block text-xs font-semibold text-[#514943]">Your phone number <span className="font-normal text-[#8C847E]">(optional)</span></label>
-          <input id="enq-phone" type="tel" className={fieldClass} value={form.phone} onChange={update("phone")} autoComplete="tel" placeholder="+234…" />
+          <label htmlFor="enq-phone" className="mb-2 block text-xs font-semibold text-[#514943]">Your phone number <span className="text-[#B55E37]">*</span></label>
+          <input id="enq-phone" type="tel" className={fieldClass} value={form.phone} onChange={update("phone")} autoComplete="tel" required aria-invalid={phoneInvalid} aria-describedby={phoneInvalid ? "enq-phone-error" : undefined} placeholder="+234…" />\n          {phoneInvalid && <p id="enq-phone-error" className="mt-1.5 text-xs text-[#B3401F]">Please enter a valid contact number.</p>}
         </div>
         <div>
           <label htmlFor="enq-property" className="mb-2 block text-xs font-semibold text-[#514943]">What type of property?</label>
@@ -133,7 +133,7 @@ export default function EnquiryForm() {
           {copied ? "Brief copied" : "Copy enquiry instead"}
         </button>
       </div>
-      <p role="status" className="mt-4 text-center text-[11px] leading-relaxed text-[#8C847E]">Your details are not submitted or stored on this website. WhatsApp opens with a prepared message for you to review and send.</p>
+      <p role="status" className="mt-4 text-center text-[11px] leading-relaxed text-[#8C847E]">Your phone number is required. Your details are not submitted or stored on this website; WhatsApp opens with a prepared message for you to review and send.</p>
     </div>
   );
 }
