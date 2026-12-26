@@ -5,13 +5,11 @@ import {
   ArrowUpRight,
   BatteryCharging,
   Calculator,
-  Check,
   CircleHelp,
   House,
   Plus,
   RotateCcw,
   Sun,
-  Trash2,
   Zap,
 } from "lucide-react";
 import Link from "next/link";
@@ -68,9 +66,6 @@ export default function SolarProductionCalculatorSection() {
   const [customWatts, setCustomWatts] = useState("100");
 
   const selected = appliances.filter((item) => item.quantity > 0);
-  const backupItems = selected.filter((item) => item.backup);
-  const effectiveBackupItems = backupItems.length > 0 ? backupItems : selected;
-
   const totals = useMemo(() => {
     const active = appliances.filter((item) => item.quantity > 0);
     const backup = active.filter((item) => item.backup);
@@ -88,12 +83,12 @@ export default function SolarProductionCalculatorSection() {
       0,
     );
     const dailyEnergy = dailyWh / 1000;
-    const inverterKva = Math.max(1, Math.ceil((backupLoad * 1.25) / 500) / 2);
+    const inverterKva = active.length > 0 ? Math.max(1, Math.ceil((backupLoad * 1.25) / 500) / 2) : 0;
     // Nominal battery capacity allows for 80% depth of discharge and 90% inverter efficiency.
     const batteryKwh = (backupLoad / 1000) * backupHours / (0.8 * 0.9);
     // PV array estimate allows for 80% overall system performance.
     const panelKw = dailyEnergy / (Math.max(2, sunHours) * 0.8);
-    const panelCount = Math.max(1, Math.ceil((panelKw * 1000) / 550));
+    const panelCount = dailyEnergy > 0 ? Math.ceil((panelKw * 1000) / 550) : 0;
     return {
       activeCount: active.length,
       peakLoad,
