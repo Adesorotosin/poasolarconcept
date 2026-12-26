@@ -4,6 +4,7 @@ import ScrollRevealObserver from "@/components/layout/ScrollRevealObserver";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://poasolarconcept.com"),
   title: {
     default: "POA Solar Concept | Unlimited Power Supply",
     template: "%s | POA Solar Concept",
