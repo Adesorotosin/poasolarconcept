@@ -33,7 +33,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "inverter",
     brand: "itel Energy",
     model: "IPV-3K24UPRO · 3kW / 24V Hybrid Inverter",
-    imageUrl: "https://i0.wp.com/itelsolar.ng/wp-content/uploads/2026/12/itel-3kW-Hybrid-Solar-Inverter-%E2%80%93-24V-Pure-Sine-Wave-Powers-ACs-TVs-Fridge-1.jpg",
+    imageUrl: "https://mtdhekhbapszijzbebfi.supabase.co/storage/v1/object/public/updated%20products/e.jpeg",
     productUrl: "https://itelsolar.ng/product/itel-3kw-24v-hybrid-solar-inverter-pro-ip54-4500w-mppt-pv-input-ipv-3k24upro/",
     specifications: {
       inverterKva: 3,
@@ -60,7 +60,7 @@ export const solarProductCatalogue: SolarProduct[] = [
     category: "battery",
     brand: "itel Energy",
     model: "IPL-51100A · 5.12kWh / 51.2V LiFePO₄ Battery",
-    imageUrl: "https://i0.wp.com/itelsolar.ng/wp-content/uploads/2026/12/itel-5.12kWh-Lithium-Battery-%E2%80%93-Long-Backup-for-Homes-Clinics-Offices-48V-LiFePO4-2.jpg",
+    imageUrl: "https://www.solaris.bio/cdn/shop/files/batterielithiumipl5kWhitel_1.png?v=1760347419&width=1445",
     productUrl: "https://itelsolar.ng/product/itel-5-12kwh-48v-100ah-lithium-solar-battery-51-2v-6000-cycles-ipl-51100a/",
     specifications: {
       batteryKwh: 5.12,
