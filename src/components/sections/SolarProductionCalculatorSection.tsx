@@ -218,7 +218,16 @@ export default function SolarProductionCalculatorSection() {
         </div>
 
         {tab === "calculator" ? (
-          <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white">
+          <div>
+            <div className="mb-5 grid grid-cols-3 gap-2">
+              {[{ step: 1, label: "Appliances" }, { step: 2, label: "Backup" }, { step: 3, label: "Recommendation" }].map((item) => (
+                <button key={item.step} type="button" onClick={() => item.step <= currentStep && setCurrentStep(item.step as 1 | 2 | 3)} className={`rounded-xl border px-3 py-3 text-left transition ${currentStep === item.step ? "border-[#B55E37] bg-[#F4E9E1]" : currentStep > item.step ? "border-[#DCCFC4] bg-white" : "border-[#E9E1DA] bg-white/60"}`}>
+                  <span className={`text-[10px] font-semibold ${currentStep === item.step ? "text-[#9B512F]" : "text-[#8A817A]"}`}>STEP 0{item.step}</span>
+                  <span className="mt-1 block text-xs font-semibold text-[#342820]">{item.label}</span>
+                </button>
+              ))}
+            </div>
+            <div className="overflow-hidden rounded-[26px] border border-[#E6DFD7] bg-white">
             <div className="grid lg:grid-cols-12">
               <div className="p-6 sm:p-9 lg:col-span-7 lg:p-11">
                 {currentStep === 1 ? (
@@ -434,14 +443,17 @@ export default function SolarProductionCalculatorSection() {
                 </p>
               </aside>
             </div>
-            <SolarSystemRecommendation
-              inverterKva={totals.inverterKva}
-              batteryKwh={totals.batteryKwh}
-              panelKw={totals.panelKw}
-              panelCount={totals.panelCount}
-              dailyEnergy={totals.dailyEnergy}
-              backupEnergy={totals.backupEnergy}
-            />
+            {currentStep === 3 ? (
+              <SolarSystemRecommendation
+                inverterKva={totals.inverterKva}
+                batteryKwh={totals.batteryKwh}
+                panelKw={totals.panelKw}
+                panelCount={totals.panelCount}
+                dailyEnergy={totals.dailyEnergy}
+                backupEnergy={totals.backupEnergy}
+              />
+            ) : null}
+          </div>
           </div>
         ) : <WeatherForecastPanel />}
 
